@@ -1,0 +1,355 @@
+{
+  "timestamp": "20261226_123007",
+  "n_questions": 40,
+  "generator": "qwen2.5:3b",
+  "embedder": "embeddinggemma-2:440m",
+  "judge": "nemotron-3.5-bolt:e2b",
+  "configs": {
+    "v0_naive": {
+      "description": "Naive RAG: 1000/200 chunks, similarity top-3",
+      "chunk_size": 1000,
+      "chunk_overlap": 200,
+      "embed_prompts": false,
+      "search_type": "similarity",
+      "rerank": false,
+      "top_k": 3
+    },
+    "v1_mmr_rerank": {
+      "description": "+ MMR over-fetch(10) + cross-encoder rerank",
+      "chunk_size": 1000,
+      "chunk_overlap": 200,
+      "embed_prompts": false,
+      "search_type": "mmr",
+      "rerank": true,
+      "fetch_k": 10,
+      "top_k": 3
+    },
+    "v2_sim_rerank": {
+      "description": "+ similarity over-fetch(20) + cross-encoder rerank",
+      "chunk_size": 1000,
+      "chunk_overlap": 200,
+      "embed_prompts": false,
+      "search_type": "similarity",
+      "rerank": true,
+      "fetch_k": 20,
+      "top_k": 3
+    },
+    "v3_embed_prompts": {
+      "description": "+ EmbeddingGemma task-specific prompts",
+      "chunk_size": 1000,
+      "chunk_overlap": 200,
+      "embed_prompts": true,
+      "search_type": "similarity",
+      "rerank": true,
+      "fetch_k": 20,
+      "top_k": 3
+    },
+    "v4_small_chunks": {
+      "description": "+ 600/120 chunks, top-4 context",
+      "chunk_size": 600,
+      "chunk_overlap": 120,
+      "embed_prompts": true,
+      "search_type": "similarity",
+      "rerank": true,
+      "fetch_k": 20,
+      "top_k": 4
+    }
+  },
+  "best_config": "v2_sim_rerank",
+  "retrieval": {
+    "v0_naive": {
+      "hit_rate": 0.925,
+      "mrr": 0.8125,
+      "precision": 0.35833333333333334,
+      "recall": 0.8708333333333333,
+      "latency_s": 0.09698088765144348
+    },
+    "v1_mmr_rerank": {
+      "hit_rate": 0.975,
+      "mrr": 0.925,
+      "precision": 0.35833333333333334,
+      "recall": 0.9208333333333333,
+      "latency_s": 1.5841882407665253
+    },
+    "v2_sim_rerank": {
+      "hit_rate": 1.0,
+      "mrr": 0.925,
+      "precision": 0.39166666666666666,
+      "recall": 0.9666666666666667,
+      "latency_s": 1.6037755906581879
+    },
+    "v3_embed_prompts": {
+      "hit_rate": 1.0,
+      "mrr": 0.925,
+      "precision": 0.39166666666666666,
+      "recall": 0.9666666666666667,
+      "latency_s": 2.1876624703407286
+    },
+    "v4_small_chunks": {
+      "hit_rate": 1.0,
+      "mrr": 0.9208333333333333,
+      "precision": 0.39375,
+      "recall": 0.9791666666666666,
+      "latency_s": 1.660075157880783
+    }
+  },
+  "generation": {
+    "v0_naive": {
+      "summary": {
+        "Correctness": {
+          "mean": 0.3333333333333333,
+          "pass_rate": 0.3333333333333333,
+          "n": 3,
+          "errors": 5
+        },
+        "Answer Relevancy": {
+          "mean": 0.0,
+          "pass_rate": 0.0,
+          "n": 1,
+          "errors": 7
+        },
+        "Faithfulness": {
+          "mean": NaN,
+          "pass_rate": NaN,
+          "n": 0,
+          "errors": 8
+        },
+        "Contextual Precision": {
+          "mean": 0.9166666666666666,
+          "pass_rate": 1.0,
+          "n": 2,
+          "errors": 6
+        },
+        "Contextual Recall": {
+          "mean": 1.0,
+          "pass_rate": 1.0,
+          "n": 1,
+          "errors": 7
+        }
+      },
+      "per_case": [
+        {
+          "name": "v0_naive-q1",
+          "input": "What problems can arise due to lack of synchronization between processes?",
+          "scores": {
+            "Correctness": 0.0,
+            "Answer Relevancy": 0.0,
+            "Contextual Precision": 1.0,
+            "Contextual Recall": 1.0
+          }
+        },
+        {
+          "name": "v0_naive-q2",
+          "input": "What are the two types of synchronization and which problem is associated with each?",
+          "scores": {
+            "Correctness": 1.0,
+            "Contextual Precision": 0.8333333333333333
+          }
+        },
+        {
+          "name": "v0_naive-q3",
+          "input": "When are two or more processes said to be in competition?",
+          "scores": {}
+        },
+        {
+          "name": "v0_naive-q4",
+          "input": "In the producer-consumer problem, what do the variables 'in', 'out' and 'count' represent?",
+          "scores": {}
+        },
+        {
+          "name": "v0_naive-q5",
+          "input": "What is a critical section?",
+          "scores": {
+            "Correctness": 0.0
+          }
+        },
+        {
+          "name": "v0_naive-q6",
+          "input": "What does the Principle of Mutual Exclusion (POME) state?",
+          "scores": {}
+        },
+        {
+          "name": "v0_naive-q7",
+          "input": "What are the requirements of a synchronization mechanism for solving the critical section problem?",
+          "scores": {}
+        },
+        {
+          "name": "v0_naive-q8",
+          "input": "What is meant by the progress requirement in the critical section problem?",
+          "scores": {}
+        }
+      ]
+    },
+    "v1_mmr_rerank": {
+      "summary": {
+        "Correctness": {
+          "mean": 0.6666666666666666,
+          "pass_rate": 0.6666666666666666,
+          "n": 3,
+          "errors": 5
+        },
+        "Answer Relevancy": {
+          "mean": 1.0,
+          "pass_rate": 1.0,
+          "n": 1,
+          "errors": 7
+        },
+        "Faithfulness": {
+          "mean": NaN,
+          "pass_rate": NaN,
+          "n": 0,
+          "errors": 8
+        },
+        "Contextual Precision": {
+          "mean": 1.0,
+          "pass_rate": 1.0,
+          "n": 1,
+          "errors": 7
+        },
+        "Contextual Recall": {
+          "mean": 1.0,
+          "pass_rate": 1.0,
+          "n": 2,
+          "errors": 6
+        }
+      },
+      "per_case": [
+        {
+          "name": "v1_mmr_rerank-q1",
+          "input": "What problems can arise due to lack of synchronization between processes?",
+          "scores": {
+            "Correctness": 1.0,
+            "Answer Relevancy": 1.0,
+            "Contextual Precision": 1.0,
+            "Contextual Recall": 1.0
+          }
+        },
+        {
+          "name": "v1_mmr_rerank-q2",
+          "input": "What are the two types of synchronization and which problem is associated with each?",
+          "scores": {
+            "Correctness": 1.0,
+            "Contextual Recall": 1.0
+          }
+        },
+        {
+          "name": "v1_mmr_rerank-q3",
+          "input": "When are two or more processes said to be in competition?",
+          "scores": {}
+        },
+        {
+          "name": "v1_mmr_rerank-q4",
+          "input": "In the producer-consumer problem, what do the variables 'in', 'out' and 'count' represent?",
+          "scores": {}
+        },
+        {
+          "name": "v1_mmr_rerank-q5",
+          "input": "What is a critical section?",
+          "scores": {
+            "Correctness": 0.0
+          }
+        },
+        {
+          "name": "v1_mmr_rerank-q6",
+          "input": "What does the Principle of Mutual Exclusion (POME) state?",
+          "scores": {}
+        },
+        {
+          "name": "v1_mmr_rerank-q7",
+          "input": "What are the requirements of a synchronization mechanism for solving the critical section problem?",
+          "scores": {}
+        },
+        {
+          "name": "v1_mmr_rerank-q8",
+          "input": "What is meant by the progress requirement in the critical section problem?",
+          "scores": {}
+        }
+      ]
+    },
+    "v2_sim_rerank": {
+      "summary": {
+        "Correctness": {
+          "mean": 0.6666666666666666,
+          "pass_rate": 0.6666666666666666,
+          "n": 3,
+          "errors": 5
+        },
+        "Answer Relevancy": {
+          "mean": 1.0,
+          "pass_rate": 1.0,
+          "n": 1,
+          "errors": 7
+        },
+        "Faithfulness": {
+          "mean": NaN,
+          "pass_rate": NaN,
+          "n": 0,
+          "errors": 8
+        },
+        "Contextual Precision": {
+          "mean": 1.0,
+          "pass_rate": 1.0,
+          "n": 1,
+          "errors": 7
+        },
+        "Contextual Recall": {
+          "mean": 1.0,
+          "pass_rate": 1.0,
+          "n": 1,
+          "errors": 7
+        }
+      },
+      "per_case": [
+        {
+          "name": "v2_sim_rerank-q1",
+          "input": "What problems can arise due to lack of synchronization between processes?",
+          "scores": {
+            "Correctness": 1.0,
+            "Answer Relevancy": 1.0,
+            "Contextual Precision": 1.0,
+            "Contextual Recall": 1.0
+          }
+        },
+        {
+          "name": "v2_sim_rerank-q2",
+          "input": "What are the two types of synchronization and which problem is associated with each?",
+          "scores": {
+            "Correctness": 1.0
+          }
+        },
+        {
+          "name": "v2_sim_rerank-q3",
+          "input": "When are two or more processes said to be in competition?",
+          "scores": {}
+        },
+        {
+          "name": "v2_sim_rerank-q4",
+          "input": "In the producer-consumer problem, what do the variables 'in', 'out' and 'count' represent?",
+          "scores": {}
+        },
+        {
+          "name": "v2_sim_rerank-q5",
+          "input": "What is a critical section?",
+          "scores": {
+            "Correctness": 0.0
+          }
+        },
+        {
+          "name": "v2_sim_rerank-q6",
+          "input": "What does the Principle of Mutual Exclusion (POME) state?",
+          "scores": {}
+        },
+        {
+          "name": "v2_sim_rerank-q7",
+          "input": "What are the requirements of a synchronization mechanism for solving the critical section problem?",
+          "scores": {}
+        },
+        {
+          "name": "v2_sim_rerank-q8",
+          "input": "What is meant by the progress requirement in the critical section problem?",
+          "scores": {}
+        }
+      ]
+    }
+  }
+}

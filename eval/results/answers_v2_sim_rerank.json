@@ -1,0 +1,842 @@
+[
+  {
+    "id": 1,
+    "question": "What problems can arise due to lack of synchronization between processes?",
+    "expected_output": "Lack of synchronization can lead to inconsistency, data loss and deadlock.",
+    "actual_output": "Problems that can arise due to lack of synchronization between processes include inconsistency, data loss, and deadlock.",
+    "retrieval_context": [
+      "• What is inter process communication (IPC)? : Can be done through files or \nby function through global variables\n1. # Problems due to lack of synchronization\n- Inconsistency \n- Data loss\n-Deadlock\n2. # Type of synchronization\n-Competitive   Prob: (Inconsistency and Data loss)\n- co-operative  Prob: (Deadlock)\nNote: An application in an IPC environment may involve either or both type \nof synchronization. \n Two or more processes are said to be in competition iff they compete for the accessibility of shared resource.\n Here Processes 1 and 2 tries to update the value of a shared variable ‘C’ at the same time.\n Two or more processes are said to be in cooperation iff they get affected by each other i.e. the execution of\none process affect the execution of other process. Exp: Producer-Consumer Problem.\n Lack of cooperative synchronization among processes may lead to the problem of DEADLOCK.\n3\nP1 P2\n+1 -1\nC",
+      "Producer Consumer Problem\n• Producer-Consumer problem is a classical synchronization problem in the\noperating system. With the presence of more than one process and\nlimited resources in the system the synchronization problem arises.\n• If one resource is shared between more than one process at the\nsame time then it can lead to data inconsistency.\n• In the producer-consumer problem, the producer produces an item\nand the consumer consumes the item produced by the producer.\n• Both Producer and Consumer share a common memory buffer. This buffer\nis a space of a certain size in the memory of the system which is used for\nstorage. The producer produces the data into the buffer and the consumer\nconsumes the data from the buffer.\n• Accessing memory buffer should not be allowed to producer and\nconsumer at the same time.\n• first, understand the few terms used in the code:\n• \"in\" used in a producer code represent the next empty buffer.\n• \"out\" used in consumer code represent first filled buffer.",
+      "3. # Causes responsible for synchronization problems (Necessary conditions)\npart of program where shared resources are accessed.\n(NonCS: which does not consist shared resources)\nA program in IPC may involve or may have a series of CS and NonCS\ncritical \nsection (CS):\nProcess must be racing either competitively or cooperatively to access \nCS, \nexp: P&C problem, tries to update the count at the same time.\nRace \ncondition:\nPreemption\nCS\nP1 P2 P3"
+    ],
+    "config": {
+      "description": "+ similarity over-fetch(20) + cross-encoder rerank",
+      "chunk_size": 1000,
+      "chunk_overlap": 200,
+      "embed_prompts": false,
+      "search_type": "similarity",
+      "rerank": true,
+      "fetch_k": 20,
+      "top_k": 3
+    }
+  },
+  {
+    "id": 2,
+    "question": "What are the two types of synchronization and which problem is associated with each?",
+    "expected_output": "Competitive synchronization, whose problems are inconsistency and data loss, and co-operative synchronization, whose problem is deadlock.",
+    "actual_output": "The document mentions two types of synchronization: competitive and cooperative. The problems associated with each are as follows:\n\n- Competitive synchronization is associated with problems such as inconsistency and data loss.\n- Cooperative synchronization is associated with the problem of deadlock.",
+    "retrieval_context": [
+      "• What is inter process communication (IPC)? : Can be done through files or \nby function through global variables\n1. # Problems due to lack of synchronization\n- Inconsistency \n- Data loss\n-Deadlock\n2. # Type of synchronization\n-Competitive   Prob: (Inconsistency and Data loss)\n- co-operative  Prob: (Deadlock)\nNote: An application in an IPC environment may involve either or both type \nof synchronization. \n Two or more processes are said to be in competition iff they compete for the accessibility of shared resource.\n Here Processes 1 and 2 tries to update the value of a shared variable ‘C’ at the same time.\n Two or more processes are said to be in cooperation iff they get affected by each other i.e. the execution of\none process affect the execution of other process. Exp: Producer-Consumer Problem.\n Lack of cooperative synchronization among processes may lead to the problem of DEADLOCK.\n3\nP1 P2\n+1 -1\nC",
+      "Producer Consumer Problem\n• Producer-Consumer problem is a classical synchronization problem in the\noperating system. With the presence of more than one process and\nlimited resources in the system the synchronization problem arises.\n• If one resource is shared between more than one process at the\nsame time then it can lead to data inconsistency.\n• In the producer-consumer problem, the producer produces an item\nand the consumer consumes the item produced by the producer.\n• Both Producer and Consumer share a common memory buffer. This buffer\nis a space of a certain size in the memory of the system which is used for\nstorage. The producer produces the data into the buffer and the consumer\nconsumes the data from the buffer.\n• Accessing memory buffer should not be allowed to producer and\nconsumer at the same time.\n• first, understand the few terms used in the code:\n• \"in\" used in a producer code represent the next empty buffer.\n• \"out\" used in consumer code represent first filled buffer.",
+      "3. # Causes responsible for synchronization problems (Necessary conditions)\npart of program where shared resources are accessed.\n(NonCS: which does not consist shared resources)\nA program in IPC may involve or may have a series of CS and NonCS\ncritical \nsection (CS):\nProcess must be racing either competitively or cooperatively to access \nCS, \nexp: P&C problem, tries to update the count at the same time.\nRace \ncondition:\nPreemption\nCS\nP1 P2 P3"
+    ],
+    "config": {
+      "description": "+ similarity over-fetch(20) + cross-encoder rerank",
+      "chunk_size": 1000,
+      "chunk_overlap": 200,
+      "embed_prompts": false,
+      "search_type": "similarity",
+      "rerank": true,
+      "fetch_k": 20,
+      "top_k": 3
+    }
+  },
+  {
+    "id": 3,
+    "question": "When are two or more processes said to be in competition?",
+    "expected_output": "Two or more processes are in competition if and only if they compete for the accessibility of a shared resource.",
+    "actual_output": "Two or more processes are said to be in competition if they compete for the accessibility of shared resources.",
+    "retrieval_context": [
+      "• What is inter process communication (IPC)? : Can be done through files or \nby function through global variables\n1. # Problems due to lack of synchronization\n- Inconsistency \n- Data loss\n-Deadlock\n2. # Type of synchronization\n-Competitive   Prob: (Inconsistency and Data loss)\n- co-operative  Prob: (Deadlock)\nNote: An application in an IPC environment may involve either or both type \nof synchronization. \n Two or more processes are said to be in competition iff they compete for the accessibility of shared resource.\n Here Processes 1 and 2 tries to update the value of a shared variable ‘C’ at the same time.\n Two or more processes are said to be in cooperation iff they get affected by each other i.e. the execution of\none process affect the execution of other process. Exp: Producer-Consumer Problem.\n Lack of cooperative synchronization among processes may lead to the problem of DEADLOCK.\n3\nP1 P2\n+1 -1\nC",
+      "3. # Causes responsible for synchronization problems (Necessary conditions)\npart of program where shared resources are accessed.\n(NonCS: which does not consist shared resources)\nA program in IPC may involve or may have a series of CS and NonCS\ncritical \nsection (CS):\nProcess must be racing either competitively or cooperatively to access \nCS, \nexp: P&C problem, tries to update the count at the same time.\nRace \ncondition:\nPreemption\nCS\nP1 P2 P3",
+      "Que:\nQue1: if both the process can run concurrently, what will be the regular expression for \nprint statements?   =Ans: (1100)+\nQue2: Does this case ensure Mutual Exclusion? ME, B.W, but not Progress\nQue3: It is an example of which synchronization mechanism?  strict alteration with \nNon-Busy waiting.\nMutex=1;\nPri ;\nwhile (1)\n{\nP (T);\nprint (‘0’);\nprint (‘0’);\nV(S);\n}\nPrj ;\nwhile (1)\n{\nP (S);\nprint (‘1’);\nprint (‘1’);\nV(T);\n}\nS= 1, T= 0;"
+    ],
+    "config": {
+      "description": "+ similarity over-fetch(20) + cross-encoder rerank",
+      "chunk_size": 1000,
+      "chunk_overlap": 200,
+      "embed_prompts": false,
+      "search_type": "similarity",
+      "rerank": true,
+      "fetch_k": 20,
+      "top_k": 3
+    }
+  },
+  {
+    "id": 4,
+    "question": "In the producer-consumer problem, what do the variables 'in', 'out' and 'count' represent?",
+    "expected_output": "'in' in the producer code represents the next empty buffer slot, 'out' in the consumer code represents the first filled buffer slot, and count keeps the number of elements in the buffer.",
+    "actual_output": "In the producer-consumer problem, the variables 'in', 'out', and 'count' represent the following:\n\n- 'in' in the producer code represents the next empty buffer.\n- 'out' in the consumer code represents the first filled buffer.\n- 'count' keeps the count number of elements in the buffer.",
+    "retrieval_context": [
+      "• first, understand the few terms used in the code:\n• \"in\" used in a producer code represent the next empty buffer.\n• \"out\" used in consumer code represent first filled buffer.\n• count keeps the count number of elements in the buffer.",
+      "Producer and Consumer\nProblem:\nIn operating System consumer is a process\nwhich is able to consume data/item.\nVoid consumer (void)\n{ \nint temp, out=0;\nWhile (True)\n{\nwhile (count == 0) ;\nitem c = Buffer [out]; \nout = (out + 1)%N\ncount= count-1;\nProcess item [item c]\n}\n}\nIn operating System Producer is a\nprocess which is able to produce data/item.\n#define N 100       /Global Declarations\nInt Buffer [N];       /*shared by P&C\nInt count =0;         /*shared by P&C\nVoid producer (void)\n{ \nint temp, in=0;\nWhile (True)\n{\n/* produce an item in temp */\nproduce item (item p);\nwhile (count = = N);\nbuffer[in] = temp; \nin = (in + 1)%N\ncount= count+1;\n}\n}\n0P +1 -1\ncounter\nin out\nslots\nFixed size Buffer\nCo-operation\nCompetition\nC\nIN indicates the location where the item suppose to \nbe placed in NEXT. “IN” is locating already next \nposition. So, this sequence is right to place items.\nBoth processes access this memory.",
+      "Producer Consumer Problem\n• Producer-Consumer problem is a classical synchronization problem in the\noperating system. With the presence of more than one process and\nlimited resources in the system the synchronization problem arises.\n• If one resource is shared between more than one process at the\nsame time then it can lead to data inconsistency.\n• In the producer-consumer problem, the producer produces an item\nand the consumer consumes the item produced by the producer.\n• Both Producer and Consumer share a common memory buffer. This buffer\nis a space of a certain size in the memory of the system which is used for\nstorage. The producer produces the data into the buffer and the consumer\nconsumes the data from the buffer.\n• Accessing memory buffer should not be allowed to producer and\nconsumer at the same time.\n• first, understand the few terms used in the code:\n• \"in\" used in a producer code represent the next empty buffer.\n• \"out\" used in consumer code represent first filled buffer."
+    ],
+    "config": {
+      "description": "+ similarity over-fetch(20) + cross-encoder rerank",
+      "chunk_size": 1000,
+      "chunk_overlap": 200,
+      "embed_prompts": false,
+      "search_type": "similarity",
+      "rerank": true,
+      "fetch_k": 20,
+      "top_k": 3
+    }
+  },
+  {
+    "id": 5,
+    "question": "What is a critical section?",
+    "expected_output": "A critical section is the part of a program where shared resources are accessed.",
+    "actual_output": "The provided document does not contain enough information to answer this question.",
+    "retrieval_context": [
+      "Requirement of Synchronization Mechanism for \nsolving Critical Section Problem\n1.  Mutual Exclusion: must always be guaranteed. //(else inconsistency/data loss)\n• “All processes are interested”\n2. Progress-\n• “Some processes are interested”\n• Def1: No process running outside CS should block the other interested\nprocesses from entering CS.\n• Def.2: Processes running outside CS (Non-CS) should not participate in decision\nmaking of allowing a process to enter CS, among those who are interested.\nP1 P2\nPOME\nP3\nCS\nExit\nENTRY\nEXIT\nP1\nwaiting\ninterested\nP1 P2\nPOME\nP3\nCS\nExit\nENTRY\nEXIT\nP1\nwaiting\ninterested\nP4\nP5\nNot\ninterested",
+      "3. # Causes responsible for synchronization problems (Necessary conditions)\npart of program where shared resources are accessed.\n(NonCS: which does not consist shared resources)\nA program in IPC may involve or may have a series of CS and NonCS\ncritical \nsection (CS):\nProcess must be racing either competitively or cooperatively to access \nCS, \nexp: P&C problem, tries to update the count at the same time.\nRace \ncondition:\nPreemption\nCS\nP1 P2 P3",
+      "• In a Uniprocessor environment no concurrent execution,\n• ME can be obtained by preventing process, that is running in Critical Section\n(CS), from being interrupted. By disabling the interrupt before process\nenters into CS.\n• Enable the interrupts only after the process exited from CS.\n• When a process is executing in its CS, it can not be interrupted and thus ME is\nachieved.\n• However, in multiprocessor environment, disabling all interrupts by sending\ninterrupt signal to all processor is time consuming. Therefore, to achieve ME,\nTest and Set instructions are used.\n• Test and Set instructions are simple H/W instructions that solve the CS\nproblem by providing ME in an easy and efficient way, in Multiprocessor\nenvironment.\nTest & Set Instructions:-\n The synchronization mechanism is implemented directly in the CPU hardware, not \nin software. Test & Set is an atomic machine instruction provided by the processor."
+    ],
+    "config": {
+      "description": "+ similarity over-fetch(20) + cross-encoder rerank",
+      "chunk_size": 1000,
+      "chunk_overlap": 200,
+      "embed_prompts": false,
+      "search_type": "similarity",
+      "rerank": true,
+      "fetch_k": 20,
+      "top_k": 3
+    }
+  },
+  {
+    "id": 6,
+    "question": "What does the Principle of Mutual Exclusion (POME) state?",
+    "expected_output": "If a process is present in the critical section, no other process should be allowed to enter the critical section; they should wait outside. POME is ensured by a synchronization mechanism placed between the processes and the critical section.",
+    "actual_output": "The Principle of Mutual Exclusion (POME) states that if a process is present in the Critical Section (C.S.), other processes should not be allowed to enter the C.S. and should be waiting outside the C.S. POME is ensured by a synchronization mechanism or tool, which is placed between processes and the C.S.",
+    "retrieval_context": [
+      "Principal of Mutual Exclusion (POME):\n• If a process is present in C.S., other process should not be allowed to enter the \nC.S. (should be waiting outside the C.S.)\n• POME is ensured by syn. Mechanism or synchronization Tool, placed between \nprocesses and C.S.\nP1 P2\nPOME\nP3\nCS\nExit\nSYN. \nMngr\nENTRY\nEXIT\nTo notify  by Exit \nmechanism\nP1\nwaiting",
+      "Requirement of Synchronization Mechanism for \nsolving Critical Section Problem\n1.  Mutual Exclusion: must always be guaranteed. //(else inconsistency/data loss)\n• “All processes are interested”\n2. Progress-\n• “Some processes are interested”\n• Def1: No process running outside CS should block the other interested\nprocesses from entering CS.\n• Def.2: Processes running outside CS (Non-CS) should not participate in decision\nmaking of allowing a process to enter CS, among those who are interested.\nP1 P2\nPOME\nP3\nCS\nExit\nENTRY\nEXIT\nP1\nwaiting\ninterested\nP1 P2\nPOME\nP3\nCS\nExit\nENTRY\nEXIT\nP1\nwaiting\ninterested\nP4\nP5\nNot\ninterested",
+      "Que:\nPri\nwhile (1)\n{\nP (S);\nP (T);\n<CS>\nV (T);\nV (S);\n}\nQue 1: Does this case ensure Mutual Exclusion or not ? Yes? When?\nQue 2: Progress? No\nQue 3: Bounded waiting? No\nQue 4: Is there any Deadlock potential? Yes\nQue 5: What changes may be required to make it Dead Lock Free. OR in what order \nboth processes should execute to avoid deadlock? Execute in same order.\n Mutual exclusion is a necessary but not sufficient condition for deadlock. If deadlock occurs, mutual\nexclusion must already be present along with other conditions like hold-and-wait, no preemption,\nand circular wait.\nPrj\nwhile (1)\n{\nP (T);\nP (S);\n<CS>\nV (S);\nV (T);\n}\nS= 1, T= 1;"
+    ],
+    "config": {
+      "description": "+ similarity over-fetch(20) + cross-encoder rerank",
+      "chunk_size": 1000,
+      "chunk_overlap": 200,
+      "embed_prompts": false,
+      "search_type": "similarity",
+      "rerank": true,
+      "fetch_k": 20,
+      "top_k": 3
+    }
+  },
+  {
+    "id": 7,
+    "question": "What are the requirements of a synchronization mechanism for solving the critical section problem?",
+    "expected_output": "Mutual exclusion, progress and bounded waiting.",
+    "actual_output": "The requirements of a synchronization mechanism for solving the critical section problem, as outlined in the provided document, are:\n\n1. **Mutual Exclusion (ME):** This must always be guaranteed to prevent data loss or inconsistency. Processes interested in the critical section must be able to enter it without being interrupted by other processes.\n\n2. **Progress:** This is partially addressed by the document, with two definitions provided:\n   - \"Some processes are interested\" (referring to processes that need to enter the critical section).\n   - Def.1: No process running outside the critical section should block the interested processes from entering the critical section.\n   - Def.2: Processes running outside the critical section should not participate in the decision-making process of allowing a process to enter the critical section, among those who are interested.\n\n3. **Test and Set Instructions:** In a multiprocessor environment, to achieve mutual exclusion, Test and Set instructions are used. These are simple hardware instructions provided by the processor that solve the critical section problem by providing mutual exclusion in an easy and efficient way.",
+    "retrieval_context": [
+      "Requirement of Synchronization Mechanism for \nsolving Critical Section Problem\n1.  Mutual Exclusion: must always be guaranteed. //(else inconsistency/data loss)\n• “All processes are interested”\n2. Progress-\n• “Some processes are interested”\n• Def1: No process running outside CS should block the other interested\nprocesses from entering CS.\n• Def.2: Processes running outside CS (Non-CS) should not participate in decision\nmaking of allowing a process to enter CS, among those who are interested.\nP1 P2\nPOME\nP3\nCS\nExit\nENTRY\nEXIT\nP1\nwaiting\ninterested\nP1 P2\nPOME\nP3\nCS\nExit\nENTRY\nEXIT\nP1\nwaiting\ninterested\nP4\nP5\nNot\ninterested",
+      "• In a Uniprocessor environment no concurrent execution,\n• ME can be obtained by preventing process, that is running in Critical Section\n(CS), from being interrupted. By disabling the interrupt before process\nenters into CS.\n• Enable the interrupts only after the process exited from CS.\n• When a process is executing in its CS, it can not be interrupted and thus ME is\nachieved.\n• However, in multiprocessor environment, disabling all interrupts by sending\ninterrupt signal to all processor is time consuming. Therefore, to achieve ME,\nTest and Set instructions are used.\n• Test and Set instructions are simple H/W instructions that solve the CS\nproblem by providing ME in an easy and efficient way, in Multiprocessor\nenvironment.\nTest & Set Instructions:-\n The synchronization mechanism is implemented directly in the CPU hardware, not \nin software. Test & Set is an atomic machine instruction provided by the processor.",
+      "3. # Causes responsible for synchronization problems (Necessary conditions)\npart of program where shared resources are accessed.\n(NonCS: which does not consist shared resources)\nA program in IPC may involve or may have a series of CS and NonCS\ncritical \nsection (CS):\nProcess must be racing either competitively or cooperatively to access \nCS, \nexp: P&C problem, tries to update the count at the same time.\nRace \ncondition:\nPreemption\nCS\nP1 P2 P3"
+    ],
+    "config": {
+      "description": "+ similarity over-fetch(20) + cross-encoder rerank",
+      "chunk_size": 1000,
+      "chunk_overlap": 200,
+      "embed_prompts": false,
+      "search_type": "similarity",
+      "rerank": true,
+      "fetch_k": 20,
+      "top_k": 3
+    }
+  },
+  {
+    "id": 8,
+    "question": "What is meant by the progress requirement in the critical section problem?",
+    "expected_output": "No process running outside the critical section should block other interested processes from entering it; processes in the non-critical section should not participate in deciding which interested process enters the critical section.",
+    "actual_output": "The progress requirement in the critical section problem means that processes that are not currently in the critical section (Non-CS) should not be allowed to participate in the decision-making process of whether to allow a process that is currently in the critical section (CS) to exit and enter the critical section. This ensures that interested processes are not indefinitely blocked from entering the critical section.",
+    "retrieval_context": [
+      "Requirement of Synchronization Mechanism for \nsolving Critical Section Problem\n1.  Mutual Exclusion: must always be guaranteed. //(else inconsistency/data loss)\n• “All processes are interested”\n2. Progress-\n• “Some processes are interested”\n• Def1: No process running outside CS should block the other interested\nprocesses from entering CS.\n• Def.2: Processes running outside CS (Non-CS) should not participate in decision\nmaking of allowing a process to enter CS, among those who are interested.\nP1 P2\nPOME\nP3\nCS\nExit\nENTRY\nEXIT\nP1\nwaiting\ninterested\nP1 P2\nPOME\nP3\nCS\nExit\nENTRY\nEXIT\nP1\nwaiting\ninterested\nP4\nP5\nNot\ninterested",
+      "3. # Causes responsible for synchronization problems (Necessary conditions)\npart of program where shared resources are accessed.\n(NonCS: which does not consist shared resources)\nA program in IPC may involve or may have a series of CS and NonCS\ncritical \nsection (CS):\nProcess must be racing either competitively or cooperatively to access \nCS, \nexp: P&C problem, tries to update the count at the same time.\nRace \ncondition:\nPreemption\nCS\nP1 P2 P3",
+      "• In a Uniprocessor environment no concurrent execution,\n• ME can be obtained by preventing process, that is running in Critical Section\n(CS), from being interrupted. By disabling the interrupt before process\nenters into CS.\n• Enable the interrupts only after the process exited from CS.\n• When a process is executing in its CS, it can not be interrupted and thus ME is\nachieved.\n• However, in multiprocessor environment, disabling all interrupts by sending\ninterrupt signal to all processor is time consuming. Therefore, to achieve ME,\nTest and Set instructions are used.\n• Test and Set instructions are simple H/W instructions that solve the CS\nproblem by providing ME in an easy and efficient way, in Multiprocessor\nenvironment.\nTest & Set Instructions:-\n The synchronization mechanism is implemented directly in the CPU hardware, not \nin software. Test & Set is an atomic machine instruction provided by the processor."
+    ],
+    "config": {
+      "description": "+ similarity over-fetch(20) + cross-encoder rerank",
+      "chunk_size": 1000,
+      "chunk_overlap": 200,
+      "embed_prompts": false,
+      "search_type": "similarity",
+      "rerank": true,
+      "fetch_k": 20,
+      "top_k": 3
+    }
+  },
+  {
+    "id": 9,
+    "question": "What is meant by bounded waiting?",
+    "expected_output": "No process should have to wait forever to access its critical section; there must be a bound on the number of times other processes are allowed to enter the critical section before a waiting process's request is granted.",
+    "actual_output": "Bounded Waiting means that there should be a limit on the number of times a process is allowed to enter a critical section (CS) before the request of another waiting process is granted.",
+    "retrieval_context": [
+      "Cont.\n3. Bounded Waiting-\n• “All processes are interested”\n• Def1: No process has to wait forever to access its CS.\n• Def.2: There should be a bound on number of times a process is\nallowed to enter CS before the other waiting process’s request is\ngranted.\nP1 P2\nPOME\nP3\nCS\nENTRY\nEXIT\nP1\nwaiting\nLeading to starvation\nof processes P2 and P3\nP1\nAgain run",
+      "Que:\nPri\nwhile (1)\n{\nP (S);\nP (T);\n<CS>\nV (T);\nV (S);\n}\nQue 1: Does this case ensure Mutual Exclusion or not ? Yes? When?\nQue 2: Progress? No\nQue 3: Bounded waiting? No\nQue 4: Is there any Deadlock potential? Yes\nQue 5: What changes may be required to make it Dead Lock Free. OR in what order \nboth processes should execute to avoid deadlock? Execute in same order.\n Mutual exclusion is a necessary but not sufficient condition for deadlock. If deadlock occurs, mutual\nexclusion must already be present along with other conditions like hold-and-wait, no preemption,\nand circular wait.\nPrj\nwhile (1)\n{\nP (T);\nP (S);\n<CS>\nV (S);\nV (T);\n}\nS= 1, T= 1;",
+      "TSL:\n• I.  load Ri, M [Lock]\n• II. Store M[Lock], #1;\n• III. Compare Ri, #0;\n• IV. Jump IF not Zero, Step I\n• V. <CS>\n• VI. Store M[Lock], #0\n• I.\n• II. \n• III.\n• IV.\n• V. \n• Atomic, i.e. no preemption \nbetween these two statements \nIn LOCK variable\nLOCK:\n• ME guaranteed no, \nonly if No preemption\n• Progress guaranteed yes\n• BW guaranteed no (in either case \nof Pre/Non-Preemption)\nTSL:\n• Ensures ME\n• Ensures Progress\n• Not Bounded waiting"
+    ],
+    "config": {
+      "description": "+ similarity over-fetch(20) + cross-encoder rerank",
+      "chunk_size": 1000,
+      "chunk_overlap": 200,
+      "embed_prompts": false,
+      "search_type": "similarity",
+      "rerank": true,
+      "fetch_k": 20,
+      "top_k": 3
+    }
+  },
+  {
+    "id": 10,
+    "question": "Which critical section requirements does the lock variable solution guarantee?",
+    "expected_output": "The lock variable does not guarantee mutual exclusion (only if there is no preemption), guarantees progress, and does not guarantee bounded waiting.",
+    "actual_output": "The provided document does not contain enough information to answer this question.",
+    "retrieval_context": [
+      "Requirement of Synchronization Mechanism for \nsolving Critical Section Problem\n1.  Mutual Exclusion: must always be guaranteed. //(else inconsistency/data loss)\n• “All processes are interested”\n2. Progress-\n• “Some processes are interested”\n• Def1: No process running outside CS should block the other interested\nprocesses from entering CS.\n• Def.2: Processes running outside CS (Non-CS) should not participate in decision\nmaking of allowing a process to enter CS, among those who are interested.\nP1 P2\nPOME\nP3\nCS\nExit\nENTRY\nEXIT\nP1\nwaiting\ninterested\nP1 P2\nPOME\nP3\nCS\nExit\nENTRY\nEXIT\nP1\nwaiting\ninterested\nP4\nP5\nNot\ninterested",
+      "Cont.\n• ME guaranteed no, \nonly if No preemption\n• Progress guaranteed yes\n• BW guaranteed no (in either case \nof Pre/Non-Preemption)\n• I. load Ri, M [Lock]\n• II. Compare Ri, #0;\n• III. Jump IF not Zero, Step I\n• IV. Store M[Lock], #1;\n• V. <CS>\n• VI. Store M[Lock], #0\nP1 P2RQ\nC.S.\nP1\nP2\n0R1\n0R2\n0\nLock\n• ti :         : I, II, III\n• tj:          :  I, II, III, IV, V\n• tk:          :  IV, V\nP1\nP2\nP1\nP1 P2\nCS\nENTRY\nEXIT\nCS is free\nCS is in use\nLock \nvariable\n0\n1\nWhich process will enter to CS, first ?\nSETUP:",
+      "TSL:\n• I.  load Ri, M [Lock]\n• II. Store M[Lock], #1;\n• III. Compare Ri, #0;\n• IV. Jump IF not Zero, Step I\n• V. <CS>\n• VI. Store M[Lock], #0\n• I.\n• II. \n• III.\n• IV.\n• V. \n• Atomic, i.e. no preemption \nbetween these two statements \nIn LOCK variable\nLOCK:\n• ME guaranteed no, \nonly if No preemption\n• Progress guaranteed yes\n• BW guaranteed no (in either case \nof Pre/Non-Preemption)\nTSL:\n• Ensures ME\n• Ensures Progress\n• Not Bounded waiting"
+    ],
+    "config": {
+      "description": "+ similarity over-fetch(20) + cross-encoder rerank",
+      "chunk_size": 1000,
+      "chunk_overlap": 200,
+      "embed_prompts": false,
+      "search_type": "similarity",
+      "rerank": true,
+      "fetch_k": 20,
+      "top_k": 3
+    }
+  },
+  {
+    "id": 11,
+    "question": "Which properties does strict alternation guarantee?",
+    "expected_output": "Strict alternation guarantees mutual exclusion and bounded waiting, but does not guarantee progress.",
+    "actual_output": "The provided document does not contain enough information to answer this question.",
+    "retrieval_context": [
+      "Strict Alteration\n• ME with Busy waiting &S/W solution\n• 2 process solution (P0, P1; Pi, Pj)\n• Strictly on alternate basis, processes takes turn to enter C.S.\nCS\nENTRY\nEXIT\nEXIT\nENTRY\nP1’s turn to enter CSP0’s turn to enter CS 0 1 \nTurn\n• Int turn = rand (0,1);\n• Void process (int i)\n• {\n• While (1)\n• {\n• a)  Non-CS ();\n• b)  While (turn!=i);\n• c)   <C.S.>\n• d)  turn =j;\n• }\n• }• ME guaranteed yes\n• Progress guaranteed no\n• BW guaranteed yes\n First enter CS then after coming out change the value of ID unlike LOCK variable. \nP1 P2",
+      "Classification of synchronization Mechanism:\nMutual Exclusion \nwith out Busy Waiting\nMutual Exclusion \nwith Busy Waiting\nSpin Lock Blocking\nSoftware solution\n• Lock variable\n• Peterson\n• Strict alteration\nHardware solution\n• Test and Set Lock (TSL)\n• Swap\nOS based solution\n• Semaphore\nPracticalProcessesSolution\nNLock variable\n2Strict alternation\n2Peterson’s\nMoreNMutex/Semaph ore",
+      "Que:\nQue1: if both the process can run concurrently, what will be the regular expression for \nprint statements?   =Ans: (1100)+\nQue2: Does this case ensure Mutual Exclusion? ME, B.W, but not Progress\nQue3: It is an example of which synchronization mechanism?  strict alteration with \nNon-Busy waiting.\nMutex=1;\nPri ;\nwhile (1)\n{\nP (T);\nprint (‘0’);\nprint (‘0’);\nV(S);\n}\nPrj ;\nwhile (1)\n{\nP (S);\nprint (‘1’);\nprint (‘1’);\nV(T);\n}\nS= 1, T= 0;"
+    ],
+    "config": {
+      "description": "+ similarity over-fetch(20) + cross-encoder rerank",
+      "chunk_size": 1000,
+      "chunk_overlap": 200,
+      "embed_prompts": false,
+      "search_type": "similarity",
+      "rerank": true,
+      "fetch_k": 20,
+      "top_k": 3
+    }
+  },
+  {
+    "id": 12,
+    "question": "Why does strict alternation fail to guarantee progress?",
+    "expected_output": "Because a process that is not interested in the critical section but has the turn set to its ID prevents the other interested process from entering the critical section, even though the critical section is free.",
+    "actual_output": "The provided document does not contain enough information to answer this question.",
+    "retrieval_context": [
+      "• It does not guarantee Progress due to the fact that a process which is\nnot interested in CS having its ID set to turn prevent the other\ninterested process from accessing CS.\n• In general, an interested process must be allowed to enter CS anytime\nand any number of times as long as CS is free and other processes are\nnot interested.\nObservations",
+      "Strict Alteration\n• ME with Busy waiting &S/W solution\n• 2 process solution (P0, P1; Pi, Pj)\n• Strictly on alternate basis, processes takes turn to enter C.S.\nCS\nENTRY\nEXIT\nEXIT\nENTRY\nP1’s turn to enter CSP0’s turn to enter CS 0 1 \nTurn\n• Int turn = rand (0,1);\n• Void process (int i)\n• {\n• While (1)\n• {\n• a)  Non-CS ();\n• b)  While (turn!=i);\n• c)   <C.S.>\n• d)  turn =j;\n• }\n• }• ME guaranteed yes\n• Progress guaranteed no\n• BW guaranteed yes\n First enter CS then after coming out change the value of ID unlike LOCK variable. \nP1 P2",
+      "Que:\nQue1: if both the process can run concurrently, what will be the regular expression for \nprint statements?   =Ans: (1100)+\nQue2: Does this case ensure Mutual Exclusion? ME, B.W, but not Progress\nQue3: It is an example of which synchronization mechanism?  strict alteration with \nNon-Busy waiting.\nMutex=1;\nPri ;\nwhile (1)\n{\nP (T);\nprint (‘0’);\nprint (‘0’);\nV(S);\n}\nPrj ;\nwhile (1)\n{\nP (S);\nprint (‘1’);\nprint (‘1’);\nV(T);\n}\nS= 1, T= 0;"
+    ],
+    "config": {
+      "description": "+ similarity over-fetch(20) + cross-encoder rerank",
+      "chunk_size": 1000,
+      "chunk_overlap": 200,
+      "embed_prompts": false,
+      "search_type": "similarity",
+      "rerank": true,
+      "fetch_k": 20,
+      "top_k": 3
+    }
+  },
+  {
+    "id": 13,
+    "question": "How many processes does Peterson's solution support and which properties does it guarantee?",
+    "expected_output": "Peterson's solution is a two-process software solution with busy waiting that combines the lock variable and strict alternation; it guarantees mutual exclusion, progress and bounded waiting.",
+    "actual_output": "Peterson's solution supports 2 processes. It guarantees ME (Mutual Exclusion) and BW (Busy Waiting) properties.",
+    "retrieval_context": [
+      "Peterson’s Solution\n• While (1)\n• {\n• flag [0] =T\n• turn =1\n• While (turn ==1 && flag [1]==T);\n• <C.S.>\n• flag [0] =F\n• While (1)\n• {\n• flag [1] =T\n• turn = 0;\n• While (turn ==0 && flag [0] ==T);\n• <C.S.>\n• flag [1] =F\nP0 P1\n• ME guaranteed yes\n• Progress guaranteed yes // If P1 is not interested then it is not able to  \nblock P0 entering into CS\n• BW guaranteed yes",
+      "Peterson’s Solution\n• # define N 2          //two processes only\n• # define TRUE 1  //define Boolean values\n• # define FALSE 0\n• Int interested [N] = {FALSE};  //shared variable, initially No process want to enter CS\n• Int turn;                            //shared variable\n• Void process (int i)        // i can be 0 or 1\n• {\n• While (1)\n• {\n• a)  Non-CS ();   // Both processes can execute this simultaneously.\n• b)  interested [i] =TRUE;  // Process i announces that it wants to enter into the critical section.\n• c) turn =i;\n• d) While (interested [J] == TRUE && turn ==i);// Bust wait condition\n• e)   <C.S.>\n• f) interested [i] =FALSE;\n• }\n• }\n• ME with Busy waiting &S/W solution\n• 2 process solution (P0, P1; Pi, Pj)\n• Employs advantages of both:\n(Lock Variable and Strict Alteration).\n// interested[0] = TRUE → Process 0 wants to enter CS.\n// interested[1] = FALSE → Process 1 does not want to enter CS.",
+      "Strict Alteration\n• ME with Busy waiting &S/W solution\n• 2 process solution (P0, P1; Pi, Pj)\n• Strictly on alternate basis, processes takes turn to enter C.S.\nCS\nENTRY\nEXIT\nEXIT\nENTRY\nP1’s turn to enter CSP0’s turn to enter CS 0 1 \nTurn\n• Int turn = rand (0,1);\n• Void process (int i)\n• {\n• While (1)\n• {\n• a)  Non-CS ();\n• b)  While (turn!=i);\n• c)   <C.S.>\n• d)  turn =j;\n• }\n• }• ME guaranteed yes\n• Progress guaranteed no\n• BW guaranteed yes\n First enter CS then after coming out change the value of ID unlike LOCK variable. \nP1 P2"
+    ],
+    "config": {
+      "description": "+ similarity over-fetch(20) + cross-encoder rerank",
+      "chunk_size": 1000,
+      "chunk_overlap": 200,
+      "embed_prompts": false,
+      "search_type": "similarity",
+      "rerank": true,
+      "fetch_k": 20,
+      "top_k": 3
+    }
+  },
+  {
+    "id": 14,
+    "question": "Why is disabling interrupts not a good way to achieve mutual exclusion in a multiprocessor environment?",
+    "expected_output": "Because disabling all interrupts by sending an interrupt signal to all processors is time consuming, so Test and Set instructions are used instead in multiprocessor environments.",
+    "actual_output": "The provided document does not contain enough information to answer this question.",
+    "retrieval_context": [
+      "• In a Uniprocessor environment no concurrent execution,\n• ME can be obtained by preventing process, that is running in Critical Section\n(CS), from being interrupted. By disabling the interrupt before process\nenters into CS.\n• Enable the interrupts only after the process exited from CS.\n• When a process is executing in its CS, it can not be interrupted and thus ME is\nachieved.\n• However, in multiprocessor environment, disabling all interrupts by sending\ninterrupt signal to all processor is time consuming. Therefore, to achieve ME,\nTest and Set instructions are used.\n• Test and Set instructions are simple H/W instructions that solve the CS\nproblem by providing ME in an easy and efficient way, in Multiprocessor\nenvironment.\nTest & Set Instructions:-\n The synchronization mechanism is implemented directly in the CPU hardware, not \nin software. Test & Set is an atomic machine instruction provided by the processor.",
+      "Principal of Mutual Exclusion (POME):\n• If a process is present in C.S., other process should not be allowed to enter the \nC.S. (should be waiting outside the C.S.)\n• POME is ensured by syn. Mechanism or synchronization Tool, placed between \nprocesses and C.S.\nP1 P2\nPOME\nP3\nCS\nExit\nSYN. \nMngr\nENTRY\nEXIT\nTo notify  by Exit \nmechanism\nP1\nwaiting",
+      "Que:\nPri\nwhile (1)\n{\nP (S);\nP (T);\n<CS>\nV (T);\nV (S);\n}\nQue 1: Does this case ensure Mutual Exclusion or not ? Yes? When?\nQue 2: Progress? No\nQue 3: Bounded waiting? No\nQue 4: Is there any Deadlock potential? Yes\nQue 5: What changes may be required to make it Dead Lock Free. OR in what order \nboth processes should execute to avoid deadlock? Execute in same order.\n Mutual exclusion is a necessary but not sufficient condition for deadlock. If deadlock occurs, mutual\nexclusion must already be present along with other conditions like hold-and-wait, no preemption,\nand circular wait.\nPrj\nwhile (1)\n{\nP (T);\nP (S);\n<CS>\nV (S);\nV (T);\n}\nS= 1, T= 1;"
+    ],
+    "config": {
+      "description": "+ similarity over-fetch(20) + cross-encoder rerank",
+      "chunk_size": 1000,
+      "chunk_overlap": 200,
+      "embed_prompts": false,
+      "search_type": "similarity",
+      "rerank": true,
+      "fetch_k": 20,
+      "top_k": 3
+    }
+  },
+  {
+    "id": 15,
+    "question": "What does the TSL (Test and Set Lock) instruction do?",
+    "expected_output": "TSL is an atomic hardware instruction that returns the current value of the lock (pointed to by target) and always sets the lock to TRUE.",
+    "actual_output": "The TSL (Test and Set Lock) instruction returns the current value of the lock variable that it is testing and then sets the value of the lock variable to TRUE.",
+    "retrieval_context": [
+      "Classification of synchronization Mechanism:\nMutual Exclusion \nwith out Busy Waiting\nMutual Exclusion \nwith Busy Waiting\nSpin Lock Blocking\nSoftware solution\n• Lock variable\n• Peterson\n• Strict alteration\nHardware solution\n• Test and Set Lock (TSL)\n• Swap\nOS based solution\n• Semaphore\nPracticalProcessesSolution\nNLock variable\n2Strict alternation\n2Peterson’s\nMoreNMutex/Semaph ore",
+      "TSL:\n• Bool TSL (Bool *Target)\n• {\n• Bool r.v.;\n• a)  r.v. =*target;\n• b)  *Target =TRUE;\n• c) return (r.v.);\n• }\n• Bool Lock =FALSE;   //GLOBAL variable\n• Void process (int i)\n• {\n• While (True)\n• {\n• a) Non-CS ();\n• b) While (TSL (&Lock)==True);\n• c) <CS>\n• d) Lock =FALSE;\n}\n}\n• ME with Busy waiting &H/W solution\n• Multi-process solution\n• Special h/w supported instruction\n• Extended Lock Variable.\n• Ensures ME\n• Ensures Progress\n• Not Bounded waiting\n• Deadlock free but not starvation free\n• TSL returns current value of Lock\n(pointed by Target) and Sets the\nvalue of Lock always TRUE\n//process tries to acquire the lock using TSL\nLOCK \nTarget\nF",
+      "TSL:\n• I.  load Ri, M [Lock]\n• II. Store M[Lock], #1;\n• III. Compare Ri, #0;\n• IV. Jump IF not Zero, Step I\n• V. <CS>\n• VI. Store M[Lock], #0\n• I.\n• II. \n• III.\n• IV.\n• V. \n• Atomic, i.e. no preemption \nbetween these two statements \nIn LOCK variable\nLOCK:\n• ME guaranteed no, \nonly if No preemption\n• Progress guaranteed yes\n• BW guaranteed no (in either case \nof Pre/Non-Preemption)\nTSL:\n• Ensures ME\n• Ensures Progress\n• Not Bounded waiting"
+    ],
+    "config": {
+      "description": "+ similarity over-fetch(20) + cross-encoder rerank",
+      "chunk_size": 1000,
+      "chunk_overlap": 200,
+      "embed_prompts": false,
+      "search_type": "similarity",
+      "rerank": true,
+      "fetch_k": 20,
+      "top_k": 3
+    }
+  },
+  {
+    "id": 16,
+    "question": "Which properties does the TSL based solution ensure?",
+    "expected_output": "TSL ensures mutual exclusion and progress but not bounded waiting; it is deadlock free but not starvation free.",
+    "actual_output": "The TSL (Test and Set Lock) based solution ensures Mutual Exclusion and Progress. It does not ensure bounded waiting, and it is not guaranteed to prevent deadlock. Additionally, it is not starvation free.",
+    "retrieval_context": [
+      "TSL:\n• Bool TSL (Bool *Target)\n• {\n• Bool r.v.;\n• a)  r.v. =*target;\n• b)  *Target =TRUE;\n• c) return (r.v.);\n• }\n• Bool Lock =FALSE;   //GLOBAL variable\n• Void process (int i)\n• {\n• While (True)\n• {\n• a) Non-CS ();\n• b) While (TSL (&Lock)==True);\n• c) <CS>\n• d) Lock =FALSE;\n}\n}\n• ME with Busy waiting &H/W solution\n• Multi-process solution\n• Special h/w supported instruction\n• Extended Lock Variable.\n• Ensures ME\n• Ensures Progress\n• Not Bounded waiting\n• Deadlock free but not starvation free\n• TSL returns current value of Lock\n(pointed by Target) and Sets the\nvalue of Lock always TRUE\n//process tries to acquire the lock using TSL\nLOCK \nTarget\nF",
+      "TSL:\n• I.  load Ri, M [Lock]\n• II. Store M[Lock], #1;\n• III. Compare Ri, #0;\n• IV. Jump IF not Zero, Step I\n• V. <CS>\n• VI. Store M[Lock], #0\n• I.\n• II. \n• III.\n• IV.\n• V. \n• Atomic, i.e. no preemption \nbetween these two statements \nIn LOCK variable\nLOCK:\n• ME guaranteed no, \nonly if No preemption\n• Progress guaranteed yes\n• BW guaranteed no (in either case \nof Pre/Non-Preemption)\nTSL:\n• Ensures ME\n• Ensures Progress\n• Not Bounded waiting",
+      "Classification of synchronization Mechanism:\nMutual Exclusion \nwith out Busy Waiting\nMutual Exclusion \nwith Busy Waiting\nSpin Lock Blocking\nSoftware solution\n• Lock variable\n• Peterson\n• Strict alteration\nHardware solution\n• Test and Set Lock (TSL)\n• Swap\nOS based solution\n• Semaphore\nPracticalProcessesSolution\nNLock variable\n2Strict alternation\n2Peterson’s\nMoreNMutex/Semaph ore"
+    ],
+    "config": {
+      "description": "+ similarity over-fetch(20) + cross-encoder rerank",
+      "chunk_size": 1000,
+      "chunk_overlap": 200,
+      "embed_prompts": false,
+      "search_type": "similarity",
+      "rerank": true,
+      "fetch_k": 20,
+      "top_k": 3
+    }
+  },
+  {
+    "id": 17,
+    "question": "What are the hardware solutions for mutual exclusion with busy waiting?",
+    "expected_output": "Test and Set Lock (TSL) and the Swap instruction.",
+    "actual_output": "The provided document does not contain enough information to answer this question.",
+    "retrieval_context": [
+      "Classification of synchronization Mechanism:\nMutual Exclusion \nwith out Busy Waiting\nMutual Exclusion \nwith Busy Waiting\nSpin Lock Blocking\nSoftware solution\n• Lock variable\n• Peterson\n• Strict alteration\nHardware solution\n• Test and Set Lock (TSL)\n• Swap\nOS based solution\n• Semaphore\nPracticalProcessesSolution\nNLock variable\n2Strict alternation\n2Peterson’s\nMoreNMutex/Semaph ore",
+      "Mutual Exclusion with Blocking/Without Busy wait\n{\na) if(count == 0)sleep ();\nb) itemp = Buffer [out]\nc) out = (out + 1)%N;\nd) count= count-1;\ne) If (count==N-1) wakeup(producer);\nf) process item (item c);\n}\nVoid producer (void)\n{ \nint itemp, in=0;\nWhile (1)\n{\n/* produce an item in temp */\na) Produce item (itemp);\nb) if(count== N) sleep();\nc) Buffer [in]= itemp;\nd) in = (in + 1) %N\ne) count= count+1;\nf) if (count==1) wakeup(consumer);\n}\n}\n0P +1\n-1 counter\nin out\nslots\nFixed size Buffer\nCo-operation\nCompetition\nC\n1. Sleep ()& Wake up();\n-----Are OS primitives\n-----ME with Blocking\n-----Multi-process Solution\n• One process wakeups the other\n• This code also leading to deadlock\nReady Queue\nSleep Queue\nP C\nP C\nX\nY\nz\nN=3\n0,1,2,    3count\nBuffer\n0\n1\n2",
+      "Que:\nQue1: if both the process can run concurrently, what will be the regular expression for \nprint statements?   =Ans: (1100)+\nQue2: Does this case ensure Mutual Exclusion? ME, B.W, but not Progress\nQue3: It is an example of which synchronization mechanism?  strict alteration with \nNon-Busy waiting.\nMutex=1;\nPri ;\nwhile (1)\n{\nP (T);\nprint (‘0’);\nprint (‘0’);\nV(S);\n}\nPrj ;\nwhile (1)\n{\nP (S);\nprint (‘1’);\nprint (‘1’);\nV(T);\n}\nS= 1, T= 0;"
+    ],
+    "config": {
+      "description": "+ similarity over-fetch(20) + cross-encoder rerank",
+      "chunk_size": 1000,
+      "chunk_overlap": 200,
+      "embed_prompts": false,
+      "search_type": "similarity",
+      "rerank": true,
+      "fetch_k": 20,
+      "top_k": 3
+    }
+  },
+  {
+    "id": 18,
+    "question": "Why can the sleep and wakeup based producer-consumer solution lead to deadlock?",
+    "expected_output": "Because the condition check and sleep are not atomic, a wakeup signal can be lost: the producer sends wakeup before the consumer actually sleeps, so the consumer sleeps even though the buffer has an item and eventually the producer also sleeps.",
+    "actual_output": "The provided document does not contain enough information to answer this question.",
+    "retrieval_context": [
+      "Preempt\nif (count == 1), wakeup consumer.\n• t0 :         :  Load, compare, Jump,  Sleep()\nif (count == 0), plan to sleep\n• t4 :          :  produces item         \n• t5 :          :sleep(); \n• t10 :            : after count=N, producer also sleeps.\nC\nP\nC\nP\nBut the consumer has not yet gone to \nsleep, so the wakeup is lost.\nSo, the consumer sleeps, even though:\ncount = 1\n(buffer has an item)\nWhy This Happens?\nBecause sleep/wakeup is not atomic with the condition check, causing a lost wakeup signal.\nThis classic problem is why operating systems use Semaphores, instead of  sleep/wakeup.\n//The check and sleep are not atomic:\nif (count == 0) sleep();",
+      "Producer Consumer Problem\n• Producer-Consumer problem is a classical synchronization problem in the\noperating system. With the presence of more than one process and\nlimited resources in the system the synchronization problem arises.\n• If one resource is shared between more than one process at the\nsame time then it can lead to data inconsistency.\n• In the producer-consumer problem, the producer produces an item\nand the consumer consumes the item produced by the producer.\n• Both Producer and Consumer share a common memory buffer. This buffer\nis a space of a certain size in the memory of the system which is used for\nstorage. The producer produces the data into the buffer and the consumer\nconsumes the data from the buffer.\n• Accessing memory buffer should not be allowed to producer and\nconsumer at the same time.\n• first, understand the few terms used in the code:\n• \"in\" used in a producer code represent the next empty buffer.\n• \"out\" used in consumer code represent first filled buffer.",
+      "Mutual Exclusion with Blocking/Without Busy wait\n{\na) if(count == 0)sleep ();\nb) itemp = Buffer [out]\nc) out = (out + 1)%N;\nd) count= count-1;\ne) If (count==N-1) wakeup(producer);\nf) process item (item c);\n}\nVoid producer (void)\n{ \nint itemp, in=0;\nWhile (1)\n{\n/* produce an item in temp */\na) Produce item (itemp);\nb) if(count== N) sleep();\nc) Buffer [in]= itemp;\nd) in = (in + 1) %N\ne) count= count+1;\nf) if (count==1) wakeup(consumer);\n}\n}\n0P +1\n-1 counter\nin out\nslots\nFixed size Buffer\nCo-operation\nCompetition\nC\n1. Sleep ()& Wake up();\n-----Are OS primitives\n-----ME with Blocking\n-----Multi-process Solution\n• One process wakeups the other\n• This code also leading to deadlock\nReady Queue\nSleep Queue\nP C\nP C\nX\nY\nz\nN=3\n0,1,2,    3count\nBuffer\n0\n1\n2"
+    ],
+    "config": {
+      "description": "+ similarity over-fetch(20) + cross-encoder rerank",
+      "chunk_size": 1000,
+      "chunk_overlap": 200,
+      "embed_prompts": false,
+      "search_type": "similarity",
+      "rerank": true,
+      "fetch_k": 20,
+      "top_k": 3
+    }
+  },
+  {
+    "id": 19,
+    "question": "Who proposed semaphores and in which year?",
+    "expected_output": "Semaphores were proposed by the Dutch computer scientist Edsger Dijkstra in 1965.",
+    "actual_output": "Edsger Dijkstra proposed semaphores in 1965.",
+    "retrieval_context": [
+      "Semaphores\n• Proposed by Edsger Dijkstra in 1965.//Dutch computer scientist\n• M.E. with B.W.\n• Semaphore is an O.S. primitive (kernel implementation)\n• Software solution at user mode are implemented using semaphore (like system call)\n• Semaphore supports two operations:\n• Down/P/Wait\n• Up/V/signal/release\n• Semaphore is a variable, it takes only integral values, used in ME by various concurrent \ncooperative processes to achieve synchronization;\n• Two types:\n• Counting semaphore (-∞, +∞)\n• Binary Semaphore (0,1)    MUTEX\n•P (Proberen) → try to acquire the resource \n•V (Verhogen) → release the resource",
+      "Semaphores\nQue: Let S=4, then after performing the following operations {10P, 2V, 18P, 3V, 6P, 4V}.\nThe value of S = ? (-21) representing number of blocked processes.\nMagnitude",
+      "Binary Semaphores:\ntype def\nStruct S\n{\nenum value =(0,1);\nQueue type L;               // list of PCBs of processes \nthat are blocked, while performing \nDown operation, unsuccessfully\n}\nBSEMAPHORE;"
+    ],
+    "config": {
+      "description": "+ similarity over-fetch(20) + cross-encoder rerank",
+      "chunk_size": 1000,
+      "chunk_overlap": 200,
+      "embed_prompts": false,
+      "search_type": "similarity",
+      "rerank": true,
+      "fetch_k": 20,
+      "top_k": 3
+    }
+  },
+  {
+    "id": 20,
+    "question": "What operations does a semaphore support and what do P and V stand for?",
+    "expected_output": "Down/P/Wait and Up/V/Signal/Release. P (Proberen) means try to acquire the resource and V (Verhogen) means release the resource.",
+    "actual_output": "A semaphore supports two operations: P (Proberen) and V (Verhogen).\n\nIn the document, P is described as \"try to acquire the resource\" and V as \"release the resource\". These operations are used to manage access to shared resources in a concurrent environment.",
+    "retrieval_context": [
+      "Semaphores\n• Proposed by Edsger Dijkstra in 1965.//Dutch computer scientist\n• M.E. with B.W.\n• Semaphore is an O.S. primitive (kernel implementation)\n• Software solution at user mode are implemented using semaphore (like system call)\n• Semaphore supports two operations:\n• Down/P/Wait\n• Up/V/signal/release\n• Semaphore is a variable, it takes only integral values, used in ME by various concurrent \ncooperative processes to achieve synchronization;\n• Two types:\n• Counting semaphore (-∞, +∞)\n• Binary Semaphore (0,1)    MUTEX\n•P (Proberen) → try to acquire the resource \n•V (Verhogen) → release the resource",
+      "• A process can get blocked in either counting/binary semaphore if it performs: Down/UP? Down\n• Up is always successful.\n• Semaphore is a general-purpose utility, used to solve varieties of problems.\nCase 1:\nS=1;\nP (S);\nS= 0\nStatus= succ. \nCase 2:\nS=0;\nP (S);\nS= 0\nStatus=unsucc\nCase 3:\nS=1;\nV (S);\nS= 1 \nStatus= succ\nCase 4:\nS=0;\nV (S);\nS= 1\nStatus= success \nSuccessful in \nits attempt to \nget into CS \nQueue is empty, only \nlast process coming out \nfrom CS will make it\nQue1: Let S=1, then after performing the following operations {15P, 2V, 8P, 3V, 6P, 4V}.\nThe value of S in binary semaphore = ? Ans: 0          Size of (Q.L)= 19\nQue2: In a certain client/server environment a database server is controlled with a\ncounting S to meet its maximum concurrency requirement. The max concurrency level\nof the database server is 200 process request. What must be the initial value of counting\nS in this application.",
+      "Semaphores\nQue: Let S=4, then after performing the following operations {10P, 2V, 18P, 3V, 6P, 4V}.\nThe value of S = ? (-21) representing number of blocked processes.\nMagnitude"
+    ],
+    "config": {
+      "description": "+ similarity over-fetch(20) + cross-encoder rerank",
+      "chunk_size": 1000,
+      "chunk_overlap": 200,
+      "embed_prompts": false,
+      "search_type": "similarity",
+      "rerank": true,
+      "fetch_k": 20,
+      "top_k": 3
+    }
+  },
+  {
+    "id": 21,
+    "question": "What are the two types of semaphores and what values can they take?",
+    "expected_output": "Counting semaphores, which can take values from minus infinity to plus infinity, and binary semaphores (mutex), which take values 0 and 1.",
+    "actual_output": "The two types of semaphores are Counting Semaphores and Binary Semaphores. \n\nCounting Semaphores can take any integer value, ranging from negative infinity to positive infinity. \n\nBinary Semaphores, also known as Mutexes, can only take the values 0 or 1.",
+    "retrieval_context": [
+      "Semaphores\n• Proposed by Edsger Dijkstra in 1965.//Dutch computer scientist\n• M.E. with B.W.\n• Semaphore is an O.S. primitive (kernel implementation)\n• Software solution at user mode are implemented using semaphore (like system call)\n• Semaphore supports two operations:\n• Down/P/Wait\n• Up/V/signal/release\n• Semaphore is a variable, it takes only integral values, used in ME by various concurrent \ncooperative processes to achieve synchronization;\n• Two types:\n• Counting semaphore (-∞, +∞)\n• Binary Semaphore (0,1)    MUTEX\n•P (Proberen) → try to acquire the resource \n•V (Verhogen) → release the resource",
+      "Binary Semaphores:\ntype def\nStruct S\n{\nenum value =(0,1);\nQueue type L;               // list of PCBs of processes \nthat are blocked, while performing \nDown operation, unsuccessfully\n}\nBSEMAPHORE;",
+      "Semaphores\nQue: Let S=4, then after performing the following operations {10P, 2V, 18P, 3V, 6P, 4V}.\nThe value of S = ? (-21) representing number of blocked processes.\nMagnitude"
+    ],
+    "config": {
+      "description": "+ similarity over-fetch(20) + cross-encoder rerank",
+      "chunk_size": 1000,
+      "chunk_overlap": 200,
+      "embed_prompts": false,
+      "search_type": "similarity",
+      "rerank": true,
+      "fetch_k": 20,
+      "top_k": 3
+    }
+  },
+  {
+    "id": 22,
+    "question": "What happens during the Down operation on a counting semaphore?",
+    "expected_output": "The semaphore value is decremented by 1; if the value becomes less than 0, the process's PCB is put in the semaphore's suspended list/queue and the process is blocked (sleeps), otherwise it returns successfully.",
+    "actual_output": "The provided document does not contain enough information to answer this question.",
+    "retrieval_context": [
+      "• A process can get blocked in either counting/binary semaphore if it performs: Down/UP? Down\n• Up is always successful.\n• Semaphore is a general-purpose utility, used to solve varieties of problems.\nCase 1:\nS=1;\nP (S);\nS= 0\nStatus= succ. \nCase 2:\nS=0;\nP (S);\nS= 0\nStatus=unsucc\nCase 3:\nS=1;\nV (S);\nS= 1 \nStatus= succ\nCase 4:\nS=0;\nV (S);\nS= 1\nStatus= success \nSuccessful in \nits attempt to \nget into CS \nQueue is empty, only \nlast process coming out \nfrom CS will make it\nQue1: Let S=1, then after performing the following operations {15P, 2V, 8P, 3V, 6P, 4V}.\nThe value of S in binary semaphore = ? Ans: 0          Size of (Q.L)= 19\nQue2: In a certain client/server environment a database server is controlled with a\ncounting S to meet its maximum concurrency requirement. The max concurrency level\nof the database server is 200 process request. What must be the initial value of counting\nS in this application.",
+      "Counting Semaphores:\nKernel mode User mode • type def\n• Struct S\n• {  Int value;\n• Queue type L;  }    // list of PCBs of   \nthose processes that get blocked   \nwhile performing Down operation,\nunsuccessfully// \n• SEMAPHORE;\n• SEMAPHORE S;\n• S.value=3;\n• -\n• -\n• Down (s);\n• <si>\n• Down (SEMAPHORE S)\n• {\n• a) S.value=S.value-1;\n• b) if (S.value<0)\n• {\nPut this process (PCB)\nIn SL(Q)& block Process (Pi)\n&Sleep ()\n• }\n• else\n• return;\n• }\nKernel mode\n(If successful)\n(unsuccessful)\n• up (SEMAPHORE S)\n• {\n• a) S.value=S.value+1;\n• b) if (S.value<=0)\n• {\nSelect a process from           \nSL(Q)& wakeup ();\n• }\n• else\n• return;     \n• }\nDown (S);\nP1 P2 P3\nCS\nUp (S);\nENTRY\nEXIT\nS=3,2,1,\n0,\n-1,-2\nL\nP4 P5\nDown oprn\nsuccessful\nDown oprn\nunsuccessful\nUp\nBefore \nUp\nleftover\nAtomic \ninstruction\n• I.   S=  -2;  -1 ++  -ve (<0) \n• II.  S=  -1;  0  ++  0\n• III. S=  0;   1  ++  >0 (+ve)\n//Shared\ninstruction in CS",
+      "Semaphores\n• Proposed by Edsger Dijkstra in 1965.//Dutch computer scientist\n• M.E. with B.W.\n• Semaphore is an O.S. primitive (kernel implementation)\n• Software solution at user mode are implemented using semaphore (like system call)\n• Semaphore supports two operations:\n• Down/P/Wait\n• Up/V/signal/release\n• Semaphore is a variable, it takes only integral values, used in ME by various concurrent \ncooperative processes to achieve synchronization;\n• Two types:\n• Counting semaphore (-∞, +∞)\n• Binary Semaphore (0,1)    MUTEX\n•P (Proberen) → try to acquire the resource \n•V (Verhogen) → release the resource"
+    ],
+    "config": {
+      "description": "+ similarity over-fetch(20) + cross-encoder rerank",
+      "chunk_size": 1000,
+      "chunk_overlap": 200,
+      "embed_prompts": false,
+      "search_type": "similarity",
+      "rerank": true,
+      "fetch_k": 20,
+      "top_k": 3
+    }
+  },
+  {
+    "id": 23,
+    "question": "If a counting semaphore S=4, what is its value after the operations {10P, 2V, 18P, 3V, 6P, 4V}?",
+    "expected_output": "S = -21; the magnitude represents the number of blocked processes.",
+    "actual_output": "The provided document does not contain enough information to answer this question.",
+    "retrieval_context": [
+      "Semaphores\nQue: Let S=4, then after performing the following operations {10P, 2V, 18P, 3V, 6P, 4V}.\nThe value of S = ? (-21) representing number of blocked processes.\nMagnitude",
+      "counting S to meet its maximum concurrency requirement. The max concurrency level\nof the database server is 200 process request. What must be the initial value of counting\nS in this application.\nQue3: In a certain application the following operations were completed on S in the given \norder {20P, 4V, 15P, 2V, 6P, 8V, 2P, 3V}. But the current value of S=  -10. What could \nhave been the initial value of S. Ans: x=16\n# Cases in Binary Semaphore",
+      "• A process can get blocked in either counting/binary semaphore if it performs: Down/UP? Down\n• Up is always successful.\n• Semaphore is a general-purpose utility, used to solve varieties of problems.\nCase 1:\nS=1;\nP (S);\nS= 0\nStatus= succ. \nCase 2:\nS=0;\nP (S);\nS= 0\nStatus=unsucc\nCase 3:\nS=1;\nV (S);\nS= 1 \nStatus= succ\nCase 4:\nS=0;\nV (S);\nS= 1\nStatus= success \nSuccessful in \nits attempt to \nget into CS \nQueue is empty, only \nlast process coming out \nfrom CS will make it\nQue1: Let S=1, then after performing the following operations {15P, 2V, 8P, 3V, 6P, 4V}.\nThe value of S in binary semaphore = ? Ans: 0          Size of (Q.L)= 19\nQue2: In a certain client/server environment a database server is controlled with a\ncounting S to meet its maximum concurrency requirement. The max concurrency level\nof the database server is 200 process request. What must be the initial value of counting\nS in this application."
+    ],
+    "config": {
+      "description": "+ similarity over-fetch(20) + cross-encoder rerank",
+      "chunk_size": 1000,
+      "chunk_overlap": 200,
+      "embed_prompts": false,
+      "search_type": "similarity",
+      "rerank": true,
+      "fetch_k": 20,
+      "top_k": 3
+    }
+  },
+  {
+    "id": 24,
+    "question": "Can a process get blocked while performing an Up operation on a semaphore?",
+    "expected_output": "No. A process can only be blocked when performing a Down operation; Up is always successful.",
+    "actual_output": "The provided document does not contain enough information to answer this question.",
+    "retrieval_context": [
+      "• A process can get blocked in either counting/binary semaphore if it performs: Down/UP? Down\n• Up is always successful.\n• Semaphore is a general-purpose utility, used to solve varieties of problems.\nCase 1:\nS=1;\nP (S);\nS= 0\nStatus= succ. \nCase 2:\nS=0;\nP (S);\nS= 0\nStatus=unsucc\nCase 3:\nS=1;\nV (S);\nS= 1 \nStatus= succ\nCase 4:\nS=0;\nV (S);\nS= 1\nStatus= success \nSuccessful in \nits attempt to \nget into CS \nQueue is empty, only \nlast process coming out \nfrom CS will make it\nQue1: Let S=1, then after performing the following operations {15P, 2V, 8P, 3V, 6P, 4V}.\nThe value of S in binary semaphore = ? Ans: 0          Size of (Q.L)= 19\nQue2: In a certain client/server environment a database server is controlled with a\ncounting S to meet its maximum concurrency requirement. The max concurrency level\nof the database server is 200 process request. What must be the initial value of counting\nS in this application.",
+      "Counting Semaphores:\nKernel mode User mode • type def\n• Struct S\n• {  Int value;\n• Queue type L;  }    // list of PCBs of   \nthose processes that get blocked   \nwhile performing Down operation,\nunsuccessfully// \n• SEMAPHORE;\n• SEMAPHORE S;\n• S.value=3;\n• -\n• -\n• Down (s);\n• <si>\n• Down (SEMAPHORE S)\n• {\n• a) S.value=S.value-1;\n• b) if (S.value<0)\n• {\nPut this process (PCB)\nIn SL(Q)& block Process (Pi)\n&Sleep ()\n• }\n• else\n• return;\n• }\nKernel mode\n(If successful)\n(unsuccessful)\n• up (SEMAPHORE S)\n• {\n• a) S.value=S.value+1;\n• b) if (S.value<=0)\n• {\nSelect a process from           \nSL(Q)& wakeup ();\n• }\n• else\n• return;     \n• }\nDown (S);\nP1 P2 P3\nCS\nUp (S);\nENTRY\nEXIT\nS=3,2,1,\n0,\n-1,-2\nL\nP4 P5\nDown oprn\nsuccessful\nDown oprn\nunsuccessful\nUp\nBefore \nUp\nleftover\nAtomic \ninstruction\n• I.   S=  -2;  -1 ++  -ve (<0) \n• II.  S=  -1;  0  ++  0\n• III. S=  0;   1  ++  >0 (+ve)\n//Shared\ninstruction in CS",
+      "Binary Semaphores:\ntype def\nStruct S\n{\nenum value =(0,1);\nQueue type L;               // list of PCBs of processes \nthat are blocked, while performing \nDown operation, unsuccessfully\n}\nBSEMAPHORE;"
+    ],
+    "config": {
+      "description": "+ similarity over-fetch(20) + cross-encoder rerank",
+      "chunk_size": 1000,
+      "chunk_overlap": 200,
+      "embed_prompts": false,
+      "search_type": "similarity",
+      "rerank": true,
+      "fetch_k": 20,
+      "top_k": 3
+    }
+  },
+  {
+    "id": 25,
+    "question": "Operations {20P, 4V, 15P, 2V, 6P, 8V, 2P, 3V} were performed on a semaphore and its current value is -10. What was the initial value?",
+    "expected_output": "The initial value of S was 16.",
+    "actual_output": "The provided document does not contain enough information to answer this question.",
+    "retrieval_context": [
+      "counting S to meet its maximum concurrency requirement. The max concurrency level\nof the database server is 200 process request. What must be the initial value of counting\nS in this application.\nQue3: In a certain application the following operations were completed on S in the given \norder {20P, 4V, 15P, 2V, 6P, 8V, 2P, 3V}. But the current value of S=  -10. What could \nhave been the initial value of S. Ans: x=16\n# Cases in Binary Semaphore",
+      "Semaphores\nQue: Let S=4, then after performing the following operations {10P, 2V, 18P, 3V, 6P, 4V}.\nThe value of S = ? (-21) representing number of blocked processes.\nMagnitude",
+      "• A process can get blocked in either counting/binary semaphore if it performs: Down/UP? Down\n• Up is always successful.\n• Semaphore is a general-purpose utility, used to solve varieties of problems.\nCase 1:\nS=1;\nP (S);\nS= 0\nStatus= succ. \nCase 2:\nS=0;\nP (S);\nS= 0\nStatus=unsucc\nCase 3:\nS=1;\nV (S);\nS= 1 \nStatus= succ\nCase 4:\nS=0;\nV (S);\nS= 1\nStatus= success \nSuccessful in \nits attempt to \nget into CS \nQueue is empty, only \nlast process coming out \nfrom CS will make it\nQue1: Let S=1, then after performing the following operations {15P, 2V, 8P, 3V, 6P, 4V}.\nThe value of S in binary semaphore = ? Ans: 0          Size of (Q.L)= 19\nQue2: In a certain client/server environment a database server is controlled with a\ncounting S to meet its maximum concurrency requirement. The max concurrency level\nof the database server is 200 process request. What must be the initial value of counting\nS in this application."
+    ],
+    "config": {
+      "description": "+ similarity over-fetch(20) + cross-encoder rerank",
+      "chunk_size": 1000,
+      "chunk_overlap": 200,
+      "embed_prompts": false,
+      "search_type": "similarity",
+      "rerank": true,
+      "fetch_k": 20,
+      "top_k": 3
+    }
+  },
+  {
+    "id": 26,
+    "question": "In the semaphore solution to the producer-consumer problem, what are the initial values of Empty, Full and mutex?",
+    "expected_output": "Empty = N (number of empty slots), Full = 0 (number of full slots) and the binary semaphore mutex = 1.",
+    "actual_output": "The provided document does not contain enough information to answer this question.",
+    "retrieval_context": [
+      "#Applications of Semaphores: Classical IPC problem\nVoid consumer (void)\n{ \nint itemc, out=0;\nWhile (1)\n{\na) Down (full);\nb) Down (mutex);\nc) itemc = Buffer [out]\nd) out = (out + 1)%N;\ne) Up (mutex);\nf) Up (Empty);\ng) process item (itemc);\n}\n#define N\nint Buffer [N]; //initialized\nCSem Empty =N;  //no.of empty slots in Buffer \nCSem Full=0;   //no. of Full slots in Buffer\nBSem mutex =1; {used by P&C to access\nBuffer as CS allowing \neither P or C at a time}\nVoid producer (void)\n{ \nint itemp, in=0;\nWhile (1)\n{\n/* produce an item in temp */\na) Produce item (itemp);\nb)Down (Empty);\nc) Down (mutex);\nd) Buffer [in]=itemp;\ne)in = (in + 1) %N\nf)Up (mutex)\ng)Up (full);\n}\n}\n0P +1\n-1 counter\nin out\nslots\nFixed size Buffer\nC\n• Binary Semaphore: Co-operation\n• Counting Semaphore :Competition\nDoes it ensure: \n• ME -yes, \n• BW- No\n• Progress- No\nExp.\n•P1 finished, sets turn = P2 \n•P2 is not interested \n•P1 wants to enter again but cannot\nCS is free, but still blocked → Progress violated",
+      "• Illustration of the problem (Producer and Consumer):\nSuppose that we wanted to provide a solution to the producer-consumer problem that fills\nall the buffers.\n We can do so by having an integer counter that keeps track of the number of full\nbuffers. Initially, counter is set to 0.\n It is incremented by the producer after it produces a new buffer and is decremented by\nthe consumer after it consumes a buffer.\n• Processes can execute concurrently.\n• May be interrupted at any time, partially completing execution.\n• Concurrent access to shared data may result in data inconsistency.\n• Maintaining data consistency requires mechanisms to ensure the\norderly execution of cooperating processes",
+      "Que: In Dining philospher problem, there are X number of dinners and Y \nnumber of chopsticks. What is the minimum number of chopsticks \nrequired to ensure that there will be no deadlock?\nA) X\nB) Y - X\nC) Y - X + 1\nD) [Y/2] + 1\nQue: Dining Philosopher's problem is a\n1.Producer - consumer problem\n2.Classical IPC problem\n3.Starvation problem\n4.Synchronization primitive\nQue: Let m[0] ..m[4] be mutexes (binary semaphores) and P[0] ...P[4] be processes. \nSuppose each process P[i] executes the following:\nwait (m[i]); wait (m(m[(i+1) mod 4]));\n.......\nrelease (m[i]); release (m[(i+1) mod 4]);\nThis could cause\na) Deadlock\nb) Starvation but not Deadlock"
+    ],
+    "config": {
+      "description": "+ similarity over-fetch(20) + cross-encoder rerank",
+      "chunk_size": 1000,
+      "chunk_overlap": 200,
+      "embed_prompts": false,
+      "search_type": "similarity",
+      "rerank": true,
+      "fetch_k": 20,
+      "top_k": 3
+    }
+  },
+  {
+    "id": 27,
+    "question": "In the First Readers-Writers problem, who is favored and what problem can it cause?",
+    "expected_output": "Readers are always favored over writers, which can cause starvation of writers.",
+    "actual_output": "In the First Readers-Writers problem (First R-W), readers are always favored over writers. This means that any reader can enter the database and access the records, even if there are writers currently using the database. This can cause a problem known as \"Starvation,\" where writers may never get a chance to enter the database if there are always readers available to use it.",
+    "retrieval_context": [
+      "Cont.\n• First R-W: In this case READERS are always favored over WRITERS. As and when\nany reader is available, it is always allowed to enter Database and hence may causing the\nproblem of Starvation to Writers.\n• First W-R: In this case WRITERS are always favored over READERS. In the absence\nof Writer process, Readers are always allowed till a new writer becomes available.\n• In the presence of a Writer, No New Reader process is allowed to enter Database till\nWriter is allowed to enter in it.\n• The principle where in Writer process is waiting for the Readers to vacate the Database is\nknown as “ Turnstile”.\nR\nrecords\nDatabase (C.S.)\nW\nx\ny\nR1\nR2\nRn\nW1\nW2\nWn\nProb.? \nInconsistency\nSoln.: ME\n• Ti R1 | R1 W1 | R1 W1 R2 R3 |||||| R | W R | R1 R2 R3 W1 R4\nALLOWED even if they wants to access same\nrecords\nFirst R-W\n   \nFirst W-R\n \nCase I: 1R-1W, ? Howmany\nSemaphore is required.\nCase II: nR-mW\nFirst W-RFirst R-W",
+      "#Solution to First R-W using Semaphores\nint rc=0 {readers count}//it becomes CS bw readers\nBSem Mutex =1;\nBSem dB =1; {//=0, can ne done by writer, reader, readers}\n{used by Writers&Readers and Writers&Writers\nto access dB as CS\n}\nSolution:\nVoid Reader (void)\n{ \nWhile (1)\n{\na) Down (mutex);\nb) rc=rc+1;\nc) If (rc==1) Down(dB);\nd) Up (mutex);\ne) <dB>\nf) Down (mutex); \ng) rc=rc-1;\nh) if (rc==0) Up(dB);\ni) Up (mutex);\n}\n}\nVoid writer(void)\n{ \nWhile (1)\n{\na) Down (dB);\nb) <dB>;\nc) Up (dB);\n}\n++\n3\nri\nrj\nmutex\n--\nrc\nrc is a CS, \ncontrolled by \nmutex\nNew reader \nwants to \nenter\nexisting \nreader came \nout\n{ Used to ensure mutual exclusion while updating rc. \nOnly one reader can modify rc at a time. }\nfirst reader locks it, This prevents writers \nfrom entering. .Other readers can directly \nenter\nlast reader releases it \nNote: rc and dB both are CS\nQue: When this will turn to 1R-1W from nR-W? Ans: removing rc==1\nNote: After 1 writer no Reader, No writer is allowed, to maintain consistency.",
+      "last reader releases it \nNote: rc and dB both are CS\nQue: When this will turn to 1R-1W from nR-W? Ans: removing rc==1\nNote: After 1 writer no Reader, No writer is allowed, to maintain consistency.\nUp Allows another writer OR \nReaders to enter \n//Prevent race condition among readers\n//lock again to safely update rc\n• ME Yes (bw writer and Readers)\n• Progress No\n• Bounded Waiting- No\nRemove reader concurrency and treat \nboth reader and writer as mutually \nexclusive processes"
+    ],
+    "config": {
+      "description": "+ similarity over-fetch(20) + cross-encoder rerank",
+      "chunk_size": 1000,
+      "chunk_overlap": 200,
+      "embed_prompts": false,
+      "search_type": "similarity",
+      "rerank": true,
+      "fetch_k": 20,
+      "top_k": 3
+    }
+  },
+  {
+    "id": 28,
+    "question": "What is the 'Turnstile' principle in the readers-writers problem?",
+    "expected_output": "The principle in which a writer process waits for the readers to vacate the database is known as the Turnstile.",
+    "actual_output": "The 'Turnstile' principle in the readers-writers problem refers to the scenario where a writer process is waiting for readers to vacate the database before allowing another writer to enter. This principle is used to prevent writers from entering the database when there are readers present, ensuring that readers have exclusive access to the database.",
+    "retrieval_context": [
+      "Cont.\n• First R-W: In this case READERS are always favored over WRITERS. As and when\nany reader is available, it is always allowed to enter Database and hence may causing the\nproblem of Starvation to Writers.\n• First W-R: In this case WRITERS are always favored over READERS. In the absence\nof Writer process, Readers are always allowed till a new writer becomes available.\n• In the presence of a Writer, No New Reader process is allowed to enter Database till\nWriter is allowed to enter in it.\n• The principle where in Writer process is waiting for the Readers to vacate the Database is\nknown as “ Turnstile”.\nR\nrecords\nDatabase (C.S.)\nW\nx\ny\nR1\nR2\nRn\nW1\nW2\nWn\nProb.? \nInconsistency\nSoln.: ME\n• Ti R1 | R1 W1 | R1 W1 R2 R3 |||||| R | W R | R1 R2 R3 W1 R4\nALLOWED even if they wants to access same\nrecords\nFirst R-W\n   \nFirst W-R\n \nCase I: 1R-1W, ? Howmany\nSemaphore is required.\nCase II: nR-mW\nFirst W-RFirst R-W",
+      "last reader releases it \nNote: rc and dB both are CS\nQue: When this will turn to 1R-1W from nR-W? Ans: removing rc==1\nNote: After 1 writer no Reader, No writer is allowed, to maintain consistency.\nUp Allows another writer OR \nReaders to enter \n//Prevent race condition among readers\n//lock again to safely update rc\n• ME Yes (bw writer and Readers)\n• Progress No\n• Bounded Waiting- No\nRemove reader concurrency and treat \nboth reader and writer as mutually \nexclusive processes",
+      "#Solution to First R-W using Semaphores\nint rc=0 {readers count}//it becomes CS bw readers\nBSem Mutex =1;\nBSem dB =1; {//=0, can ne done by writer, reader, readers}\n{used by Writers&Readers and Writers&Writers\nto access dB as CS\n}\nSolution:\nVoid Reader (void)\n{ \nWhile (1)\n{\na) Down (mutex);\nb) rc=rc+1;\nc) If (rc==1) Down(dB);\nd) Up (mutex);\ne) <dB>\nf) Down (mutex); \ng) rc=rc-1;\nh) if (rc==0) Up(dB);\ni) Up (mutex);\n}\n}\nVoid writer(void)\n{ \nWhile (1)\n{\na) Down (dB);\nb) <dB>;\nc) Up (dB);\n}\n++\n3\nri\nrj\nmutex\n--\nrc\nrc is a CS, \ncontrolled by \nmutex\nNew reader \nwants to \nenter\nexisting \nreader came \nout\n{ Used to ensure mutual exclusion while updating rc. \nOnly one reader can modify rc at a time. }\nfirst reader locks it, This prevents writers \nfrom entering. .Other readers can directly \nenter\nlast reader releases it \nNote: rc and dB both are CS\nQue: When this will turn to 1R-1W from nR-W? Ans: removing rc==1\nNote: After 1 writer no Reader, No writer is allowed, to maintain consistency."
+    ],
+    "config": {
+      "description": "+ similarity over-fetch(20) + cross-encoder rerank",
+      "chunk_size": 1000,
+      "chunk_overlap": 200,
+      "embed_prompts": false,
+      "search_type": "similarity",
+      "rerank": true,
+      "fetch_k": 20,
+      "top_k": 3
+    }
+  },
+  {
+    "id": 29,
+    "question": "In the semaphore solution to the First Readers-Writers problem, what are rc and mutex used for?",
+    "expected_output": "rc is the readers count; mutex is a binary semaphore that ensures mutual exclusion while updating rc so only one reader modifies it at a time. The first reader locks dB to keep writers out and the last reader releases it.",
+    "actual_output": "In the semaphore solution to the First Readers-Writers problem, `rc` is used to control the number of readers accessing the database (`dB`) concurrently, ensuring mutual exclusion. `mutex` is used to control access to `rc`, ensuring that only one reader can modify its value at a time.",
+    "retrieval_context": [
+      "#Solution to First R-W using Semaphores\nint rc=0 {readers count}//it becomes CS bw readers\nBSem Mutex =1;\nBSem dB =1; {//=0, can ne done by writer, reader, readers}\n{used by Writers&Readers and Writers&Writers\nto access dB as CS\n}\nSolution:\nVoid Reader (void)\n{ \nWhile (1)\n{\na) Down (mutex);\nb) rc=rc+1;\nc) If (rc==1) Down(dB);\nd) Up (mutex);\ne) <dB>\nf) Down (mutex); \ng) rc=rc-1;\nh) if (rc==0) Up(dB);\ni) Up (mutex);\n}\n}\nVoid writer(void)\n{ \nWhile (1)\n{\na) Down (dB);\nb) <dB>;\nc) Up (dB);\n}\n++\n3\nri\nrj\nmutex\n--\nrc\nrc is a CS, \ncontrolled by \nmutex\nNew reader \nwants to \nenter\nexisting \nreader came \nout\n{ Used to ensure mutual exclusion while updating rc. \nOnly one reader can modify rc at a time. }\nfirst reader locks it, This prevents writers \nfrom entering. .Other readers can directly \nenter\nlast reader releases it \nNote: rc and dB both are CS\nQue: When this will turn to 1R-1W from nR-W? Ans: removing rc==1\nNote: After 1 writer no Reader, No writer is allowed, to maintain consistency.",
+      "Dining Philosopher Problem: SEMAPHORE\nP2\n#define N 5\n#define THINK 1\n#define HUNGRY 2\n#define EATING 3\n#define LEFT (i+N-1)%N  //philospher\n#define RIGHT (i+1)%N\nInt state[N] ={THINK}\nBsem mutex=1;\n{\n//Used by p’s to access forks as CS. Take \nfork ++1, put fork --1}\nBsem s[N]={0};  //s<-- for self \n{\nUsed by P’s for self test to go for eat/Not\n}\nM.E Guaranteed",
+      "Semaphores\n• Proposed by Edsger Dijkstra in 1965.//Dutch computer scientist\n• M.E. with B.W.\n• Semaphore is an O.S. primitive (kernel implementation)\n• Software solution at user mode are implemented using semaphore (like system call)\n• Semaphore supports two operations:\n• Down/P/Wait\n• Up/V/signal/release\n• Semaphore is a variable, it takes only integral values, used in ME by various concurrent \ncooperative processes to achieve synchronization;\n• Two types:\n• Counting semaphore (-∞, +∞)\n• Binary Semaphore (0,1)    MUTEX\n•P (Proberen) → try to acquire the resource \n•V (Verhogen) → release the resource"
+    ],
+    "config": {
+      "description": "+ similarity over-fetch(20) + cross-encoder rerank",
+      "chunk_size": 1000,
+      "chunk_overlap": 200,
+      "embed_prompts": false,
+      "search_type": "similarity",
+      "rerank": true,
+      "fetch_k": 20,
+      "top_k": 3
+    }
+  },
+  {
+    "id": 30,
+    "question": "How can deadlock be avoided in the non-semaphore dining philosopher solution?",
+    "expected_output": "Either N-1 philosophers pick up the left fork first and one philosopher picks up the right fork first, or even-numbered philosophers pick left then right and odd-numbered philosophers pick right then left. Ordering the forks breaks circular wait; one extra fork can also break the deadlock.",
+    "actual_output": "The provided document does not contain enough information to answer this question.",
+    "retrieval_context": [
+      "Que: A solution to the Dining Philosophers Problem which avoids deadlock is:\nA) Ensure that all philosophers pick up the left fork before the right fork\nB) Ensure that all philosophers pick up the right fork before the left fork\nC) Ensure that one particular philosopher picks up the left fork before the right fork,\nand that all other philosophers pick up the right fork before the left fork\nD) If even numbered philosophers take their Left fork first then Right and odd\nnumbered philosophers take their right fork first then Left.\nE) None of the above",
+      "Dining Philosopher Problem:(N≥2)\nDeadlock\nP2\nVoid Philosopher (int i)\n{ \nWhile (1)\n{\na) think (i);\nb) take-fork (i);  //Left\nc) take–fork ((i+1)%N)  //Right\nd) eat(i);\ne) put-fork (i);\nf) put-fork ((i+1)%N);\n}\n}\nP1\nP2\nP4\nP3\nP0 f0\nf1\nf2\nf3\nf4\nSemaphore \nbased solution\nNon-Semaphore \nbased solution\nSolution-1:   (N-1)       1\nL-R         R-L   \nSolution-2: Even      Odd numbered philosopher\nL-R        R-L   \n3. How many extra fork to break the deadlock? --1\n4. How many extra fork when all are allowed to eat concurrently..5\nMax. concurrency =1, in both cases of \nNon-semaphore solutions.\nIn general, ‘2’\npreempt\nCircular wait\n(circular wait)\nOrdering the forks to \nbreak circular wait\nPrevents all philosophers \nfrom holding one fork \nsimultaneously.",
+      "Que: In Dining philospher problem, there are X number of dinners and Y \nnumber of chopsticks. What is the minimum number of chopsticks \nrequired to ensure that there will be no deadlock?\nA) X\nB) Y - X\nC) Y - X + 1\nD) [Y/2] + 1\nQue: Dining Philosopher's problem is a\n1.Producer - consumer problem\n2.Classical IPC problem\n3.Starvation problem\n4.Synchronization primitive\nQue: Let m[0] ..m[4] be mutexes (binary semaphores) and P[0] ...P[4] be processes. \nSuppose each process P[i] executes the following:\nwait (m[i]); wait (m(m[(i+1) mod 4]));\n.......\nrelease (m[i]); release (m[(i+1) mod 4]);\nThis could cause\na) Deadlock\nb) Starvation but not Deadlock"
+    ],
+    "config": {
+      "description": "+ similarity over-fetch(20) + cross-encoder rerank",
+      "chunk_size": 1000,
+      "chunk_overlap": 200,
+      "embed_prompts": false,
+      "search_type": "similarity",
+      "rerank": true,
+      "fetch_k": 20,
+      "top_k": 3
+    }
+  },
+  {
+    "id": 31,
+    "question": "What are Bernstein's conditions for concurrency of two statements si and sj?",
+    "expected_output": "R(si) ∩ W(sj) = Φ, R(sj) ∩ W(si) = Φ and W(si) ∩ W(sj) = Φ; R(si) ∩ R(sj) may or may not be empty.",
+    "actual_output": "Bernstein's conditions for concurrency of two statements si and sj are as follows:\n\n1. R(si) Ⴖ W(sj) = Φ\n2. R(sj) Ⴖ W(si) = Φ\n3. W(si) Ⴖ W(sj) = Φ\n4. R(si) Ⴖ R(sj) = Φ\n\nWhere:\n- R(si) represents the set of resources requested by statement si.\n- W(si) represents the set of resources held by statement si.\n- W(sj) represents the set of resources held by statement sj.\n- R(sj) represents the set of resources requested by statement sj.",
+    "retrieval_context": [
+      "Concurrency Mechanism:\nConcurrency: Def1: They should not have common variables. \nDef2: The output of one should not serve as input to other.\nExample1:\ns1: a = b+c ;\ns2: d = e*f;\ns3: k = a+d;\ns4: z = k/10; Precedence Graph\ns1 s2\ns3\ns4\nConcurrency Types\nReal/True/Physical Pseudo/False/Interleaved execution\nBenstein’s conditions for concurrency:\n1. R (si) Ⴖ W (sj) =Φ\n2. R (sj) Ⴖ W (si) =Φ\n3.  W (si) Ⴖ W (sj) =Φ\n4.  R (si) Ⴖ R (sj) = may or may not be Φ\nSingle CPU\nWith preemption\nBlock of statements\nPossible only when\nMulti CPU\nMulti core\nExample2:\nsi: a = b+c ;\nsj: d = b*c;\nCompulsory \nconditions",
+      "Que:\nQue1: if both the process can run concurrently, what will be the regular expression for \nprint statements?   =Ans: (1100)+\nQue2: Does this case ensure Mutual Exclusion? ME, B.W, but not Progress\nQue3: It is an example of which synchronization mechanism?  strict alteration with \nNon-Busy waiting.\nMutex=1;\nPri ;\nwhile (1)\n{\nP (T);\nprint (‘0’);\nprint (‘0’);\nV(S);\n}\nPrj ;\nwhile (1)\n{\nP (S);\nprint (‘1’);\nprint (‘1’);\nV(T);\n}\nS= 1, T= 0;",
+      "Que:\nPri\nwhile (1)\n{\nP (S);\nP (T);\n<CS>\nV (T);\nV (S);\n}\nQue 1: Does this case ensure Mutual Exclusion or not ? Yes? When?\nQue 2: Progress? No\nQue 3: Bounded waiting? No\nQue 4: Is there any Deadlock potential? Yes\nQue 5: What changes may be required to make it Dead Lock Free. OR in what order \nboth processes should execute to avoid deadlock? Execute in same order.\n Mutual exclusion is a necessary but not sufficient condition for deadlock. If deadlock occurs, mutual\nexclusion must already be present along with other conditions like hold-and-wait, no preemption,\nand circular wait.\nPrj\nwhile (1)\n{\nP (T);\nP (S);\n<CS>\nV (S);\nV (T);\n}\nS= 1, T= 1;"
+    ],
+    "config": {
+      "description": "+ similarity over-fetch(20) + cross-encoder rerank",
+      "chunk_size": 1000,
+      "chunk_overlap": 200,
+      "embed_prompts": false,
+      "search_type": "similarity",
+      "rerank": true,
+      "fetch_k": 20,
+      "top_k": 3
+    }
+  },
+  {
+    "id": 32,
+    "question": "How is deadlock defined?",
+    "expected_output": "Two or more processes are in deadlock if and only if they wait for the happening of an event which would never happen.",
+    "actual_output": "Deadlock is defined as a situation where two or more processes are waiting for each other to release resources they are holding, creating a scenario where none of the processes can proceed. This situation leads to resource underutilization and reduces the efficiency of the system.",
+    "retrieval_context": [
+      "DEADLOCK\n Concept\n System Model\n Necessary Condition\n Resource allocation graph\n Strategies for Deadlock Handling\nConcept: two or more processes are said to be in Deadlock ‘if and only if’ they wait for the\nhappening of an event which would never happen.\nDeadlock is an undesirable feature as it leads to resource underutilization and reduce/ decline the\nefficiency of the system, drastically.\nSystem Model:\n ‘n’ processes (P1…Pn)\n ‘m’ resources (H/w or S/w)\nProcess\nDeadlock\nO.S.\nUser Block\nStarvation\nForever wait\ndenygranted\nRelease \nresource\nRequest (resources)\ngranted\nSingle \ninstance\nMulti \ninstance\nH/W resource: Memory, \nS/W: semaphore, monitors, device drivers",
+      "Deadlock PREVENTION:\nDeadlock is PREVENTED by dissatisfying one or more of the Necessary Conditions:\n1. Mutual Exclusion     //not dissatisfiable [printer is inherently not sharable]\n2. !(Hold &Wait): (Hold or Wait) \n3. !(NO Pre-emption):\n4. Circular Wait: It is prevented by enforcing the following protocol:\n(1) Number all resources uniquely\n(2) Never allow a process to request a lower numbered \nresource than the last one requested/allocated.\nPi Pj\n**\na) Process must request all its resources prior to its\ncommencement. //Inefficient/ Starvation\nb) Release all its resources before making a\nNEW/FRESH request. //Starvation\nForceful SELF\nPi\nR4 R1 R5 R3\n6 10 12 8\nPid\n10R1\n12R2\n8R3\n6R4\n12R5\n9R6\n15R7\n18R8\nQ.:When deadlock can arise\nAns:if all 4 necessary conditions hold simultaneously",
+      "Que:\nPri\nwhile (1)\n{\nP (S);\nP (T);\n<CS>\nV (T);\nV (S);\n}\nQue 1: Does this case ensure Mutual Exclusion or not ? Yes? When?\nQue 2: Progress? No\nQue 3: Bounded waiting? No\nQue 4: Is there any Deadlock potential? Yes\nQue 5: What changes may be required to make it Dead Lock Free. OR in what order \nboth processes should execute to avoid deadlock? Execute in same order.\n Mutual exclusion is a necessary but not sufficient condition for deadlock. If deadlock occurs, mutual\nexclusion must already be present along with other conditions like hold-and-wait, no preemption,\nand circular wait.\nPrj\nwhile (1)\n{\nP (T);\nP (S);\n<CS>\nV (S);\nV (T);\n}\nS= 1, T= 1;"
+    ],
+    "config": {
+      "description": "+ similarity over-fetch(20) + cross-encoder rerank",
+      "chunk_size": 1000,
+      "chunk_overlap": 200,
+      "embed_prompts": false,
+      "search_type": "similarity",
+      "rerank": true,
+      "fetch_k": 20,
+      "top_k": 3
+    }
+  },
+  {
+    "id": 33,
+    "question": "Does a cycle in a resource allocation graph always imply deadlock?",
+    "expected_output": "Only if all resources are single instance, where a cycle is a necessary and sufficient condition for deadlock. With multi-instance resources a cycle is necessary but not sufficient.",
+    "actual_output": "The document states that in case if the system has resources of both single and multi-instance or only multi-instance, a cycle in the resource allocation graph is only necessary but not sufficient condition for deadlock. Therefore, a cycle in a resource allocation graph does not always imply deadlock.",
+    "retrieval_context": [
+      "P1 P2 P3\n*R1 * R2\n*\n*\n*\n*\n*\nR3R4\nGraph (G1)\nCycle: P1, R1, P2, R2, P3, R4, P1\nDEADLOCK\n*\n*\n*\n*\nP1 P2\nP3\nP4\nR1\nR2\nGraph (G2)\nNote: 1. In case if system has resources of only single instance type, then cycle\nalways implies deadlock (necessary and sufficient condition).\n2. In case if system has resources of both single and multi-instance or only multi-\ninstance then cycle is only necessary but not sufficient condition for deadlock.\nHere, p3 and P4 are not waiting for any \nresource so they might be running and will get \ncompleted. in another sense, completing of \nwhich will release the resources asked by the \nother processes. Cycle but no Deadlock",
+      "DEADLOCK\n Concept\n System Model\n Necessary Condition\n Resource allocation graph\n Strategies for Deadlock Handling\nConcept: two or more processes are said to be in Deadlock ‘if and only if’ they wait for the\nhappening of an event which would never happen.\nDeadlock is an undesirable feature as it leads to resource underutilization and reduce/ decline the\nefficiency of the system, drastically.\nSystem Model:\n ‘n’ processes (P1…Pn)\n ‘m’ resources (H/w or S/w)\nProcess\nDeadlock\nO.S.\nUser Block\nStarvation\nForever wait\ndenygranted\nRelease \nresource\nRequest (resources)\ngranted\nSingle \ninstance\nMulti \ninstance\nH/W resource: Memory, \nS/W: semaphore, monitors, device drivers",
+      "Deadlock Detection and Recovery:\n1. Detection for single instance of resource type:\nP1 P2 P3\nP5\nP4\n*R1 *R2\n*\n* R4\nR5\n*R3\nWait for \ngraph\nP1 P2 P3\nP5\nP4\nP1-P2-P3-P4-P1\nCycle  Deadlock\nHere P5 can run but this does not mean that there cannot be deadlock (OR)\nthere is no Deadlock. Because we have to look for those who are willing to run\nonto CS. So, look only among them.\nhere P1 P2 P3 P4 are those processes and among them no one is able to\ncomplete their task so it is a deadlock."
+    ],
+    "config": {
+      "description": "+ similarity over-fetch(20) + cross-encoder rerank",
+      "chunk_size": 1000,
+      "chunk_overlap": 200,
+      "embed_prompts": false,
+      "search_type": "similarity",
+      "rerank": true,
+      "fetch_k": 20,
+      "top_k": 3
+    }
+  },
+  {
+    "id": 34,
+    "question": "What are the strategies for handling deadlock?",
+    "expected_output": "Prevention, avoidance (Banker's algorithm), detection and recovery (wait-for graph), and ignorance (Ostrich algorithm, used by Windows, Linux and Unix).",
+    "actual_output": "The strategies for handling deadlock mentioned in the document are:\n\n1. Prevention\n2. Avoidance\n3. Detection and Recovery\n4. Ignorance (No strategy)\n\nFor the avoidance strategy, specifically, the document mentions two methods:\n- Safety Algorithm\n- Resource Request Algorithm (also known as the Banker's Algorithm)",
+    "retrieval_context": [
+      "Deadlock Handling Strategies\n1. Prevention \n2. Avoidance                                                                                    //Banker’s Algorithm\n3. Detection And Recovery                                                              //Wait for Graph\n4. Ignorance(No strategy)                                                               //Ostrich Algorithm\n(window, linux, unix)\n//very restrictive\nFlexible i.e. no restriction on allowing \ndeadlock\n2. Avoidance   //Banker’s Algorithm:-\na) Safety Algo.       b) Resource- request Algo.\nState of system;\nn=no. of processes;\nm= no. of resources;\nMaximum [1…n,1…m]nxm\nMax[i,j] =k\n//during its life time\nAllocation [1…n,1…m]nxm\nAlloc[I,j]=a\nPi K(Rj)require\nPi a(Rj) alloc a<=k\nmax\nNeed [1…n,1…m]nxm\nneed[i,j] =b\n Request [1…n,1…m]nxm\nreq[i,j] =c\nPi b(Rj) =k-aneed\nPi c(Rj) @ t Request\n//A prior knowledge (max.)\nDeadlock \nnever \noccurs\nD-lock \noccurs\n{c<=b}",
+      "DEADLOCK\n Concept\n System Model\n Necessary Condition\n Resource allocation graph\n Strategies for Deadlock Handling\nConcept: two or more processes are said to be in Deadlock ‘if and only if’ they wait for the\nhappening of an event which would never happen.\nDeadlock is an undesirable feature as it leads to resource underutilization and reduce/ decline the\nefficiency of the system, drastically.\nSystem Model:\n ‘n’ processes (P1…Pn)\n ‘m’ resources (H/w or S/w)\nProcess\nDeadlock\nO.S.\nUser Block\nStarvation\nForever wait\ndenygranted\nRelease \nresource\nRequest (resources)\ngranted\nSingle \ninstance\nMulti \ninstance\nH/W resource: Memory, \nS/W: semaphore, monitors, device drivers",
+      "Deadlock PREVENTION:\nDeadlock is PREVENTED by dissatisfying one or more of the Necessary Conditions:\n1. Mutual Exclusion     //not dissatisfiable [printer is inherently not sharable]\n2. !(Hold &Wait): (Hold or Wait) \n3. !(NO Pre-emption):\n4. Circular Wait: It is prevented by enforcing the following protocol:\n(1) Number all resources uniquely\n(2) Never allow a process to request a lower numbered \nresource than the last one requested/allocated.\nPi Pj\n**\na) Process must request all its resources prior to its\ncommencement. //Inefficient/ Starvation\nb) Release all its resources before making a\nNEW/FRESH request. //Starvation\nForceful SELF\nPi\nR4 R1 R5 R3\n6 10 12 8\nPid\n10R1\n12R2\n8R3\n6R4\n12R5\n9R6\n15R7\n18R8\nQ.:When deadlock can arise\nAns:if all 4 necessary conditions hold simultaneously"
+    ],
+    "config": {
+      "description": "+ similarity over-fetch(20) + cross-encoder rerank",
+      "chunk_size": 1000,
+      "chunk_overlap": 200,
+      "embed_prompts": false,
+      "search_type": "similarity",
+      "rerank": true,
+      "fetch_k": 20,
+      "top_k": 3
+    }
+  },
+  {
+    "id": 35,
+    "question": "When is a system said to be in a safe state in Banker's algorithm?",
+    "expected_output": "A system is safe if and only if the needs of all processes can be satisfied with the available resources in some order (a safe sequence); otherwise it is unsafe.",
+    "actual_output": "A system is said to be in a safe state in Banker's algorithm when the need of all the processes can be satisfied with the available resources in some order, forming a safe sequence.",
+    "retrieval_context": [
+      "Deadlock Handling Strategies\n1. Prevention \n2. Avoidance                                                                                    //Banker’s Algorithm\n3. Detection And Recovery                                                              //Wait for Graph\n4. Ignorance(No strategy)                                                               //Ostrich Algorithm\n(window, linux, unix)\n//very restrictive\nFlexible i.e. no restriction on allowing \ndeadlock\n2. Avoidance   //Banker’s Algorithm:-\na) Safety Algo.       b) Resource- request Algo.\nState of system;\nn=no. of processes;\nm= no. of resources;\nMaximum [1…n,1…m]nxm\nMax[i,j] =k\n//during its life time\nAllocation [1…n,1…m]nxm\nAlloc[I,j]=a\nPi K(Rj)require\nPi a(Rj) alloc a<=k\nmax\nNeed [1…n,1…m]nxm\nneed[i,j] =b\n Request [1…n,1…m]nxm\nreq[i,j] =c\nPi b(Rj) =k-aneed\nPi c(Rj) @ t Request\n//A prior knowledge (max.)\nDeadlock \nnever \noccurs\nD-lock \noccurs\n{c<=b}",
+      "Total [1…m]\nTotal[J]=z        //there are a total of ‘z’ copies of RJ in system\nAvailable [1…m]\nAvail [J]=y      //there are ‘y’ copies of RJ free avail @ time t;\nQue: n=5, m =1 (R instance), Rtotal resources=30\nAns: [P2, P4, P5, P1, P3] Not unique\nNote: system is said to be safe ‘if and only if’ the need of all the processes \ncan be satisfied with the available resources in some order (safe sequence) \notherwise the system is said to be unsafe.\nAvail RNeed \nR\nAlloc RMax \nR\n35510P1\n<5>325P2\n<9>151025P3\n<15>448P4\n<20>6612P5\n<30>, \nat last free\n60 27 33",
+      "Que:\nAvail \nA,B,C\nRequest \nA,B,C\nAlloc\nA,B,C\n0,0,00,0,00,1,0P0\n2,0,22,0,0P1\n0,0,03,0,3P2\n1,0,02,1,1P3\n0,0,20,0,2P4\n2. Detection with Multi instance resources:\nQue: n=5, m (R instance)=3, Total (A,B,C)= (7,2,6)\nT0= <P0,P2,P3,P4,P1>   SAFE\nAnd if at Ts: P2 requests  <0,0,1>\n<P0, ….>  SATISFIES But remaining \n(P1,P2,P3,P4) DEADLOCK\nNote: system is said to be SAFE ‘if and only if’ the REQUEST of all the processes can \nbe satisfied with the available resources in some order (safe sequence) otherwise the \nsystem is said to be in DEADLOCK. Those processes whose request are not satisfiable \nare said to be in DEADLOCK.\nRecovery"
+    ],
+    "config": {
+      "description": "+ similarity over-fetch(20) + cross-encoder rerank",
+      "chunk_size": 1000,
+      "chunk_overlap": 200,
+      "embed_prompts": false,
+      "search_type": "similarity",
+      "rerank": true,
+      "fetch_k": 20,
+      "top_k": 3
+    }
+  },
+  {
+    "id": 36,
+    "question": "What are the steps of the resource-request algorithm?",
+    "expected_output": "Check Request_i <= Need_i, check Request_i <= Available, pretend to allocate (Available -= Request, Need -= Request, Allocation += Request), run the safety algorithm, and grant the request if the system is safe, otherwise deny/block.",
+    "actual_output": "The resource-request algorithm steps provided in the document are as follows:\n\n1. **Reqi ≤ Needi // user**: The request (Reqi) must be less than or equal to the need (Needi) of the user.\n2. **Reqi ≤ Avail**: The request (Reqi) must be less than or equal to the available resources (Avail).\n3. **Assume to have satisfy the request**: The system assumes that the request can be satisfied.\n4. **Avail = Avail - Reqi**: The available resources are reduced by the request amount.\n5. **Needi = Needi – Reqi**: The need of the user is reduced by the request amount.\n6. **Alloci = Alloci + Reqi**: The allocation of resources to the user is increased by the request amount.\n7. **Run SAFETY Algo.**: The safety algorithm is run to check if the system is in a safe state.\n8. **If the system is SAFE then GRANT**: If the system is in a safe state, the request is granted.\n9. **Else Deny (Block)**: If the system is not in a safe state, the request is denied.",
+    "retrieval_context": [
+      "Resource- request Algo.\n1. Reqi ≤ Needi // user\n2. Reqi ≤ Avail              // Bank\n3. Assume to have satisfy the request\nAvail = Avail- Reqi 3L = 25L-22L\nNeedi = Needi – Reqi 3L ≤ 25L-22L\nAlloci= Alloci+ Reqi User Account (passbook)\n4. Run SAFETY Algo.\n5. If the system is SAFE then GRANT;// and update \nElse \nDeny (Block);",
+      "Deadlock Handling Strategies\n1. Prevention \n2. Avoidance                                                                                    //Banker’s Algorithm\n3. Detection And Recovery                                                              //Wait for Graph\n4. Ignorance(No strategy)                                                               //Ostrich Algorithm\n(window, linux, unix)\n//very restrictive\nFlexible i.e. no restriction on allowing \ndeadlock\n2. Avoidance   //Banker’s Algorithm:-\na) Safety Algo.       b) Resource- request Algo.\nState of system;\nn=no. of processes;\nm= no. of resources;\nMaximum [1…n,1…m]nxm\nMax[i,j] =k\n//during its life time\nAllocation [1…n,1…m]nxm\nAlloc[I,j]=a\nPi K(Rj)require\nPi a(Rj) alloc a<=k\nmax\nNeed [1…n,1…m]nxm\nneed[i,j] =b\n Request [1…n,1…m]nxm\nreq[i,j] =c\nPi b(Rj) =k-aneed\nPi c(Rj) @ t Request\n//A prior knowledge (max.)\nDeadlock \nnever \noccurs\nD-lock \noccurs\n{c<=b}",
+      " Resource allocation graph: G(V,E)\nMulti-Graph\nRa\nClaim Request\nSingle \ninstance\nMulti \ninstance\nRa\nV\nProcess Resource\n*\n*\n*\n*\nPi\nE\nAssign\nPi Pi\n* Rb * * Rc\nPi"
+    ],
+    "config": {
+      "description": "+ similarity over-fetch(20) + cross-encoder rerank",
+      "chunk_size": 1000,
+      "chunk_overlap": 200,
+      "embed_prompts": false,
+      "search_type": "similarity",
+      "rerank": true,
+      "fetch_k": 20,
+      "top_k": 3
+    }
+  },
+  {
+    "id": 37,
+    "question": "Compare the 'kill all' and 'kill one' process termination strategies for deadlock recovery.",
+    "expected_output": "Kill all needs no re-run of the detection algorithm but all killed processes must restart, including important almost-completed ones. Kill one requires applying the detection algorithm again but important processes may be saved.",
+    "actual_output": "The provided document does not contain enough information to answer this question.",
+    "retrieval_context": [
+      "Recovery Strategies: \nSuffer from \nstarvation problem\nProcess \ntermination\nResource \npreemption\nKill All Kill One\n• No need to apply \ndetection algo again.\n• All killed processes \nneeds to restart.\n• Important (almost \ncompleted) processes \nalso got killed.\n• Need to apply \ndetection algo again.\n• Important processes \nmay be saved.",
+      "DEADLOCK\n Concept\n System Model\n Necessary Condition\n Resource allocation graph\n Strategies for Deadlock Handling\nConcept: two or more processes are said to be in Deadlock ‘if and only if’ they wait for the\nhappening of an event which would never happen.\nDeadlock is an undesirable feature as it leads to resource underutilization and reduce/ decline the\nefficiency of the system, drastically.\nSystem Model:\n ‘n’ processes (P1…Pn)\n ‘m’ resources (H/w or S/w)\nProcess\nDeadlock\nO.S.\nUser Block\nStarvation\nForever wait\ndenygranted\nRelease \nresource\nRequest (resources)\ngranted\nSingle \ninstance\nMulti \ninstance\nH/W resource: Memory, \nS/W: semaphore, monitors, device drivers",
+      "Deadlock Handling Strategies\n1. Prevention \n2. Avoidance                                                                                    //Banker’s Algorithm\n3. Detection And Recovery                                                              //Wait for Graph\n4. Ignorance(No strategy)                                                               //Ostrich Algorithm\n(window, linux, unix)\n//very restrictive\nFlexible i.e. no restriction on allowing \ndeadlock\n2. Avoidance   //Banker’s Algorithm:-\na) Safety Algo.       b) Resource- request Algo.\nState of system;\nn=no. of processes;\nm= no. of resources;\nMaximum [1…n,1…m]nxm\nMax[i,j] =k\n//during its life time\nAllocation [1…n,1…m]nxm\nAlloc[I,j]=a\nPi K(Rj)require\nPi a(Rj) alloc a<=k\nmax\nNeed [1…n,1…m]nxm\nneed[i,j] =b\n Request [1…n,1…m]nxm\nreq[i,j] =c\nPi b(Rj) =k-aneed\nPi c(Rj) @ t Request\n//A prior knowledge (max.)\nDeadlock \nnever \noccurs\nD-lock \noccurs\n{c<=b}"
+    ],
+    "config": {
+      "description": "+ similarity over-fetch(20) + cross-encoder rerank",
+      "chunk_size": 1000,
+      "chunk_overlap": 200,
+      "embed_prompts": false,
+      "search_type": "similarity",
+      "rerank": true,
+      "fetch_k": 20,
+      "top_k": 3
+    }
+  },
+  {
+    "id": 38,
+    "question": "How can the circular wait condition be prevented?",
+    "expected_output": "By numbering all resources uniquely and never allowing a process to request a lower-numbered resource than the last one requested or allocated.",
+    "actual_output": "The circular wait condition can be prevented by ordering the forks in such a way that no process can form a circular wait. One way to achieve this is by having an alternating pattern of left and right forks. For example, if there are N philosophers, the first philosopher gets the left fork (f0), the second gets the right fork (f1), the third gets the left fork (f2), and so on. This ensures that no process can wait for a fork that is already held by another process, thus breaking any potential circular wait.",
+    "retrieval_context": [
+      "Deadlock PREVENTION:\nDeadlock is PREVENTED by dissatisfying one or more of the Necessary Conditions:\n1. Mutual Exclusion     //not dissatisfiable [printer is inherently not sharable]\n2. !(Hold &Wait): (Hold or Wait) \n3. !(NO Pre-emption):\n4. Circular Wait: It is prevented by enforcing the following protocol:\n(1) Number all resources uniquely\n(2) Never allow a process to request a lower numbered \nresource than the last one requested/allocated.\nPi Pj\n**\na) Process must request all its resources prior to its\ncommencement. //Inefficient/ Starvation\nb) Release all its resources before making a\nNEW/FRESH request. //Starvation\nForceful SELF\nPi\nR4 R1 R5 R3\n6 10 12 8\nPid\n10R1\n12R2\n8R3\n6R4\n12R5\n9R6\n15R7\n18R8\nQ.:When deadlock can arise\nAns:if all 4 necessary conditions hold simultaneously",
+      "Que:\nPri\nwhile (1)\n{\nP (S);\nP (T);\n<CS>\nV (T);\nV (S);\n}\nQue 1: Does this case ensure Mutual Exclusion or not ? Yes? When?\nQue 2: Progress? No\nQue 3: Bounded waiting? No\nQue 4: Is there any Deadlock potential? Yes\nQue 5: What changes may be required to make it Dead Lock Free. OR in what order \nboth processes should execute to avoid deadlock? Execute in same order.\n Mutual exclusion is a necessary but not sufficient condition for deadlock. If deadlock occurs, mutual\nexclusion must already be present along with other conditions like hold-and-wait, no preemption,\nand circular wait.\nPrj\nwhile (1)\n{\nP (T);\nP (S);\n<CS>\nV (S);\nV (T);\n}\nS= 1, T= 1;",
+      "Dining Philosopher Problem:(N≥2)\nDeadlock\nP2\nVoid Philosopher (int i)\n{ \nWhile (1)\n{\na) think (i);\nb) take-fork (i);  //Left\nc) take–fork ((i+1)%N)  //Right\nd) eat(i);\ne) put-fork (i);\nf) put-fork ((i+1)%N);\n}\n}\nP1\nP2\nP4\nP3\nP0 f0\nf1\nf2\nf3\nf4\nSemaphore \nbased solution\nNon-Semaphore \nbased solution\nSolution-1:   (N-1)       1\nL-R         R-L   \nSolution-2: Even      Odd numbered philosopher\nL-R        R-L   \n3. How many extra fork to break the deadlock? --1\n4. How many extra fork when all are allowed to eat concurrently..5\nMax. concurrency =1, in both cases of \nNon-semaphore solutions.\nIn general, ‘2’\npreempt\nCircular wait\n(circular wait)\nOrdering the forks to \nbreak circular wait\nPrevents all philosophers \nfrom holding one fork \nsimultaneously."
+    ],
+    "config": {
+      "description": "+ similarity over-fetch(20) + cross-encoder rerank",
+      "chunk_size": 1000,
+      "chunk_overlap": 200,
+      "embed_prompts": false,
+      "search_type": "similarity",
+      "rerank": true,
+      "fetch_k": 20,
+      "top_k": 3
+    }
+  },
+  {
+    "id": 39,
+    "question": "Why can deadlock not be prevented by dissatisfying the mutual exclusion condition?",
+    "expected_output": "Because mutual exclusion is not dissatisfiable: some resources such as a printer are inherently not sharable.",
+    "actual_output": "The provided document does not contain enough information to answer this question.",
+    "retrieval_context": [
+      "Deadlock PREVENTION:\nDeadlock is PREVENTED by dissatisfying one or more of the Necessary Conditions:\n1. Mutual Exclusion     //not dissatisfiable [printer is inherently not sharable]\n2. !(Hold &Wait): (Hold or Wait) \n3. !(NO Pre-emption):\n4. Circular Wait: It is prevented by enforcing the following protocol:\n(1) Number all resources uniquely\n(2) Never allow a process to request a lower numbered \nresource than the last one requested/allocated.\nPi Pj\n**\na) Process must request all its resources prior to its\ncommencement. //Inefficient/ Starvation\nb) Release all its resources before making a\nNEW/FRESH request. //Starvation\nForceful SELF\nPi\nR4 R1 R5 R3\n6 10 12 8\nPid\n10R1\n12R2\n8R3\n6R4\n12R5\n9R6\n15R7\n18R8\nQ.:When deadlock can arise\nAns:if all 4 necessary conditions hold simultaneously",
+      "Que:\nPri\nwhile (1)\n{\nP (S);\nP (T);\n<CS>\nV (T);\nV (S);\n}\nQue 1: Does this case ensure Mutual Exclusion or not ? Yes? When?\nQue 2: Progress? No\nQue 3: Bounded waiting? No\nQue 4: Is there any Deadlock potential? Yes\nQue 5: What changes may be required to make it Dead Lock Free. OR in what order \nboth processes should execute to avoid deadlock? Execute in same order.\n Mutual exclusion is a necessary but not sufficient condition for deadlock. If deadlock occurs, mutual\nexclusion must already be present along with other conditions like hold-and-wait, no preemption,\nand circular wait.\nPrj\nwhile (1)\n{\nP (T);\nP (S);\n<CS>\nV (S);\nV (T);\n}\nS= 1, T= 1;",
+      "Principal of Mutual Exclusion (POME):\n• If a process is present in C.S., other process should not be allowed to enter the \nC.S. (should be waiting outside the C.S.)\n• POME is ensured by syn. Mechanism or synchronization Tool, placed between \nprocesses and C.S.\nP1 P2\nPOME\nP3\nCS\nExit\nSYN. \nMngr\nENTRY\nEXIT\nTo notify  by Exit \nmechanism\nP1\nwaiting"
+    ],
+    "config": {
+      "description": "+ similarity over-fetch(20) + cross-encoder rerank",
+      "chunk_size": 1000,
+      "chunk_overlap": 200,
+      "embed_prompts": false,
+      "search_type": "similarity",
+      "rerank": true,
+      "fetch_k": 20,
+      "top_k": 3
+    }
+  },
+  {
+    "id": 40,
+    "question": "When can a deadlock arise?",
+    "expected_output": "Deadlock can arise only if all four necessary conditions (mutual exclusion, hold and wait, no preemption and circular wait) hold simultaneously.",
+    "actual_output": "A deadlock can arise when all 4 necessary conditions hold simultaneously. According to the document, these conditions are Mutual Exclusion, !(Hold & Wait), !(No Pre-emption), and Circular Wait.",
+    "retrieval_context": [
+      "Deadlock PREVENTION:\nDeadlock is PREVENTED by dissatisfying one or more of the Necessary Conditions:\n1. Mutual Exclusion     //not dissatisfiable [printer is inherently not sharable]\n2. !(Hold &Wait): (Hold or Wait) \n3. !(NO Pre-emption):\n4. Circular Wait: It is prevented by enforcing the following protocol:\n(1) Number all resources uniquely\n(2) Never allow a process to request a lower numbered \nresource than the last one requested/allocated.\nPi Pj\n**\na) Process must request all its resources prior to its\ncommencement. //Inefficient/ Starvation\nb) Release all its resources before making a\nNEW/FRESH request. //Starvation\nForceful SELF\nPi\nR4 R1 R5 R3\n6 10 12 8\nPid\n10R1\n12R2\n8R3\n6R4\n12R5\n9R6\n15R7\n18R8\nQ.:When deadlock can arise\nAns:if all 4 necessary conditions hold simultaneously",
+      "Que:\nPri\nwhile (1)\n{\nP (S);\nP (T);\n<CS>\nV (T);\nV (S);\n}\nQue 1: Does this case ensure Mutual Exclusion or not ? Yes? When?\nQue 2: Progress? No\nQue 3: Bounded waiting? No\nQue 4: Is there any Deadlock potential? Yes\nQue 5: What changes may be required to make it Dead Lock Free. OR in what order \nboth processes should execute to avoid deadlock? Execute in same order.\n Mutual exclusion is a necessary but not sufficient condition for deadlock. If deadlock occurs, mutual\nexclusion must already be present along with other conditions like hold-and-wait, no preemption,\nand circular wait.\nPrj\nwhile (1)\n{\nP (T);\nP (S);\n<CS>\nV (S);\nV (T);\n}\nS= 1, T= 1;",
+      "DEADLOCK\n Concept\n System Model\n Necessary Condition\n Resource allocation graph\n Strategies for Deadlock Handling\nConcept: two or more processes are said to be in Deadlock ‘if and only if’ they wait for the\nhappening of an event which would never happen.\nDeadlock is an undesirable feature as it leads to resource underutilization and reduce/ decline the\nefficiency of the system, drastically.\nSystem Model:\n ‘n’ processes (P1…Pn)\n ‘m’ resources (H/w or S/w)\nProcess\nDeadlock\nO.S.\nUser Block\nStarvation\nForever wait\ndenygranted\nRelease \nresource\nRequest (resources)\ngranted\nSingle \ninstance\nMulti \ninstance\nH/W resource: Memory, \nS/W: semaphore, monitors, device drivers"
+    ],
+    "config": {
+      "description": "+ similarity over-fetch(20) + cross-encoder rerank",
+      "chunk_size": 1000,
+      "chunk_overlap": 200,
+      "embed_prompts": false,
+      "search_type": "similarity",
+      "rerank": true,
+      "fetch_k": 20,
+      "top_k": 3
+    }
+  }
+]

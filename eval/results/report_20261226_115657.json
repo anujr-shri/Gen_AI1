@@ -1,0 +1,166 @@
+{
+  "timestamp": "20261226_115657",
+  "n_questions": 3,
+  "generator": "qwen2.5:3b",
+  "embedder": "embeddinggemma-2:440m",
+  "judge": "qwen2.5:3b",
+  "configs": {
+    "v0_naive": {
+      "description": "Naive RAG: 1000/200 chunks, similarity top-3",
+      "chunk_size": 1000,
+      "chunk_overlap": 200,
+      "embed_prompts": false,
+      "search_type": "similarity",
+      "rerank": false,
+      "top_k": 3
+    },
+    "v1_mmr_rerank": {
+      "description": "+ MMR over-fetch(10) + cross-encoder rerank",
+      "chunk_size": 1000,
+      "chunk_overlap": 200,
+      "embed_prompts": false,
+      "search_type": "mmr",
+      "rerank": true,
+      "fetch_k": 10,
+      "top_k": 3
+    },
+    "v2_sim_rerank": {
+      "description": "+ similarity over-fetch(20) + cross-encoder rerank",
+      "chunk_size": 1000,
+      "chunk_overlap": 200,
+      "embed_prompts": false,
+      "search_type": "similarity",
+      "rerank": true,
+      "fetch_k": 20,
+      "top_k": 3
+    },
+    "v3_embed_prompts": {
+      "description": "+ EmbeddingGemma task-specific prompts",
+      "chunk_size": 1000,
+      "chunk_overlap": 200,
+      "embed_prompts": true,
+      "search_type": "similarity",
+      "rerank": true,
+      "fetch_k": 20,
+      "top_k": 3
+    },
+    "v4_small_chunks": {
+      "description": "+ 600/120 chunks, top-4 context",
+      "chunk_size": 600,
+      "chunk_overlap": 120,
+      "embed_prompts": true,
+      "search_type": "similarity",
+      "rerank": true,
+      "fetch_k": 20,
+      "top_k": 4
+    }
+  },
+  "best_config": "v4_small_chunks",
+  "retrieval": {
+    "v0_naive": {
+      "hit_rate": 0.6666666666666666,
+      "mrr": 0.2777777777777778,
+      "precision": 0.2222222222222222,
+      "recall": 0.6666666666666666,
+      "latency_s": 0.040407657623291016
+    },
+    "v1_mmr_rerank": {
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "latency_s": 30.950706561406452
+    },
+    "v2_sim_rerank": {
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "latency_s": 3.771177132924398
+    },
+    "v3_embed_prompts": {
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "latency_s": 3.167316754659017
+    },
+    "v4_small_chunks": {
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "precision": 0.4166666666666667,
+      "recall": 1.0,
+      "latency_s": 1.0039621988932292
+    }
+  },
+  "generation": {
+    "v0_naive": {
+      "summary": {
+        "Correctness": {
+          "mean": 0.16666666666666669,
+          "pass_rate": 0.0,
+          "n": 3,
+          "errors": 0
+        },
+        "Answer Relevancy": {
+          "mean": 0.16666666666666666,
+          "pass_rate": 0.3333333333333333,
+          "n": 3,
+          "errors": 0
+        },
+        "Faithfulness": {
+          "mean": 0.6666666666666666,
+          "pass_rate": 0.6666666666666666,
+          "n": 3,
+          "errors": 0
+        },
+        "Contextual Precision": {
+          "mean": 0.3333333333333333,
+          "pass_rate": 0.3333333333333333,
+          "n": 3,
+          "errors": 0
+        },
+        "Contextual Recall": {
+          "mean": 0.5,
+          "pass_rate": 0.5,
+          "n": 2,
+          "errors": 1
+        }
+      },
+      "per_case": [
+        {
+          "name": "v0_naive-q2",
+          "input": "What are the two types of synchronization and which problem is associated with each?",
+          "scores": {
+            "Correctness": 0.4,
+            "Answer Relevancy": 0.0,
+            "Faithfulness": 0.0,
+            "Contextual Precision": 1.0,
+            "Contextual Recall": 0.6666666666666666
+          }
+        },
+        {
+          "name": "v0_naive-q3",
+          "input": "When are two or more processes said to be in competition?",
+          "scores": {
+            "Correctness": 0.0,
+            "Answer Relevancy": 0.5,
+            "Faithfulness": 1.0,
+            "Contextual Precision": 0.0,
+            "Contextual Recall": 0.3333333333333333
+          }
+        },
+        {
+          "name": "v0_naive-q1",
+          "input": "What problems can arise due to lack of synchronization between processes?",
+          "scores": {
+            "Correctness": 0.1,
+            "Answer Relevancy": 0.0,
+            "Faithfulness": 1.0,
+            "Contextual Precision": 0.0
+          }
+        }
+      ]
+    }
+  }
+}

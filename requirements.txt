@@ -8,6 +8,9 @@ langchain-core
 # vector strorage
 chromadb
 
+# Ollama
+ollama
+
 # pdf
 pypdf
 
@@ -27,3 +30,6 @@ pydantic
 # Machine Learning Utilities
 numpy
 scikit-learn
+
+# evalution
+deepeval

@@ -25,6 +25,7 @@ load_dotenv()
 logger_inst = get_logger(__name__)
 
 OLLAMA_BASE_URL = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")
+OLLAMA_LLM_BASE_URL = os.getenv("OLLAMA_LLM_BASE_URL", "https://meal-mouse-investor-wanted.trycloudflare.com")
 LLM_MODEL = os.getenv("OLLAMA_LLM_MODEL", "qwen2.5:3b")
 REWRITER_MODEL = os.getenv("OLLAMA_REWRITER_MODEL", LLM_MODEL)
 EMBEDDING_MODEL = os.getenv("OLLAMA_EMBED_MODEL", "embeddinggemma-2:440m")
@@ -39,7 +40,7 @@ def get_chat_model(model: str = LLM_MODEL, temperature: float = 0.1, max_tokens:
     """Return a local chat model served by Ollama."""
     return ChatOllama(
         model=model,
-        base_url=OLLAMA_BASE_URL,
+        base_url=OLLAMA_LLM_BASE_URL,
         temperature=temperature,
         num_predict=max_tokens,
         num_ctx=8192,

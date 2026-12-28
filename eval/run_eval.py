@@ -35,7 +35,7 @@ if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 os.chdir(ROOT)
 
-from Core.llm import LLM_MODEL, EMBEDDING_MODEL, OLLAMA_BASE_URL  # noqa: E402
+from Core.llm import LLM_MODEL, EMBEDDING_MODEL, OLLAMA_BASE_URL, OLLAMA_LLM_BASE_URL  # noqa: E402
 from Core.pdf_processing import split_document  # noqa: E402
 from Core.vectordb import add_documents_vdb, context_searching, create_vector_store  # noqa: E402
 from eval.configs import CONFIGS, DEFAULT_LLM_EVAL  # noqa: E402
@@ -52,9 +52,11 @@ PDF_PATH = os.path.join(ROOT, "test", "testing.pdf")
 DATASET_PATH = os.path.join(ROOT, "eval", "golden_dataset.json")
 RESULTS_DIR = os.path.join(ROOT, "eval", "results")
 EVAL_CHROMA_DIR = os.path.join(ROOT, "eval", ".chroma_eval")
+os.environ.setdefault("DEEPEVAL_PER_TASK_TIMEOUT_SECONDS_OVERRIDE", "600")
 # qwen2.5:3b is the generator; a *different*, stronger model judges it (avoids self-grading bias).
 # eval/judge_sanity.py showed qwen2.5:3b is not a reliable judge (scored a correct answer 0.1).
-JUDGE_MODEL = os.getenv("JUDGE_MODEL", "nemotron-3.5-bolt:e2b")
+JUDGE_MODEL = os.getenv("JUDGE_MODEL", "gemma3:12b")
+JUDGE_BASE_URL = os.getenv("JUDGE_BASE_URL", OLLAMA_LLM_BASE_URL)
 
 
 def hr(title=""):
@@ -192,7 +194,7 @@ def eval_generation(name, rows, judge):
     result = evaluate(
         test_cases=test_cases,
         metrics=build_metrics(judge),
-        async_config=AsyncConfig(run_async=True, max_concurrent=4, throttle_value=0),
+        async_config=AsyncConfig(run_async=True, max_concurrent=2, throttle_value=0),
         display_config=DisplayConfig(print_results=False, show_indicator=True, verbose_mode=False,
                                      inspect_after_run=False),
         error_config=ErrorConfig(ignore_errors=True, skip_on_missing_params=True),
@@ -254,8 +256,8 @@ def main():
     hr("PDF RAG EVALUATION SUITE  (DeepEval + Ollama, fully local)")
     print(f"  PDF          : {os.path.relpath(PDF_PATH)}")
     print(f"  Golden set   : {len(dataset)} hand-labelled Q/A pairs with source pages")
-    print(f"  Generator    : {LLM_MODEL}    Embeddings: {EMBEDDING_MODEL}")
-    print(f"  Judge        : {args.judge}    Ollama: {OLLAMA_BASE_URL}")
+    print(f"  Judge        : {args.judge} @ {JUDGE_BASE_URL}")
+    print(f"  Generator URL: {OLLAMA_LLM_BASE_URL}    Embeddings URL: {OLLAMA_BASE_URL}")
 
     # ---- Retrieval ----
     hr("STAGE 1/2  Retrieval quality (deterministic, vs. golden source pages)")
@@ -269,13 +271,11 @@ def main():
     if not args.retrieval_only:
         from deepeval.models import OllamaModel
 
-        judge = OllamaModel(model=args.judge, base_url=OLLAMA_BASE_URL, temperature=0)
+        judge = OllamaModel(model=args.judge, base_url=JUDGE_BASE_URL, temperature=0)
         hr("STAGE 2/2  Answer quality (DeepEval LLM-as-judge)")
         llm_cfgs = []
         for n in args.llm_configs:
-            n = best if n == "final" else n
-            if n not in llm_cfgs:
-                llm_cfgs.append(n)
+            llm_cfgs.append(n)
         for name in llm_cfgs:
             rows = generate_answers(name, CONFIGS[name], dataset, use_cache=not args.no_cache)
             summary, per_case = eval_generation(name, rows, judge)

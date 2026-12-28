@@ -1,0 +1,338 @@
+{
+  "timestamp": "20261228_115646",
+  "n_questions": 10,
+  "generator": "qwen2.5:3b",
+  "embedder": "embeddinggemma-2:440m",
+  "judge": "gemma3:12b",
+  "configs": {
+    "v1_mmr_rerank": {
+      "description": "+ MMR over-fetch(10) + cross-encoder rerank",
+      "chunk_size": 1000,
+      "chunk_overlap": 200,
+      "embed_prompts": false,
+      "search_type": "mmr",
+      "rerank": true,
+      "fetch_k": 10,
+      "top_k": 3
+    },
+    "v2_sim_rerank": {
+      "description": "+ similarity over-fetch(20) + cross-encoder rerank",
+      "chunk_size": 1000,
+      "chunk_overlap": 200,
+      "embed_prompts": false,
+      "search_type": "similarity",
+      "rerank": true,
+      "fetch_k": 20,
+      "top_k": 3
+    }
+  },
+  "best_config": "v2_sim_rerank",
+  "retrieval": {
+    "v1_mmr_rerank": {
+      "hit_rate": 0.9,
+      "mrr": 0.85,
+      "precision": 0.3333333333333333,
+      "recall": 0.7833333333333333,
+      "latency_s": 3.9946711540222166
+    },
+    "v2_sim_rerank": {
+      "hit_rate": 1.0,
+      "mrr": 0.9,
+      "precision": 0.39999999999999997,
+      "recall": 0.9166666666666666,
+      "latency_s": 2.283813977241516
+    }
+  },
+  "generation": {
+    "v1_mmr_rerank": {
+      "summary": {
+        "Correctness": {
+          "mean": 0.62,
+          "pass_rate": 0.7,
+          "n": 10,
+          "errors": 0
+        },
+        "Answer Relevancy": {
+          "mean": 0.74,
+          "pass_rate": 0.8,
+          "n": 10,
+          "errors": 0
+        },
+        "Faithfulness": {
+          "mean": 0.8875,
+          "pass_rate": 0.9,
+          "n": 10,
+          "errors": 0
+        },
+        "Contextual Precision": {
+          "mean": 1.0,
+          "pass_rate": 1.0,
+          "n": 10,
+          "errors": 0
+        },
+        "Contextual Recall": {
+          "mean": 1.0,
+          "pass_rate": 1.0,
+          "n": 10,
+          "errors": 0
+        }
+      },
+      "per_case": [
+        {
+          "name": "v1_mmr_rerank-q1",
+          "input": "What problems can arise due to lack of synchronization between processes?",
+          "scores": {
+            "Correctness": 1.0,
+            "Answer Relevancy": 1.0,
+            "Faithfulness": 1.0,
+            "Contextual Precision": 1.0,
+            "Contextual Recall": 1.0
+          }
+        },
+        {
+          "name": "v1_mmr_rerank-q2",
+          "input": "What are the two types of synchronization and which problem is associated with each?",
+          "scores": {
+            "Correctness": 0.9,
+            "Answer Relevancy": 1.0,
+            "Faithfulness": 1.0,
+            "Contextual Precision": 1.0,
+            "Contextual Recall": 1.0
+          }
+        },
+        {
+          "name": "v1_mmr_rerank-q3",
+          "input": "When are two or more processes said to be in competition?",
+          "scores": {
+            "Correctness": 0.7,
+            "Answer Relevancy": 1.0,
+            "Faithfulness": 1.0,
+            "Contextual Precision": 1.0,
+            "Contextual Recall": 1.0
+          }
+        },
+        {
+          "name": "v1_mmr_rerank-q4",
+          "input": "In the producer-consumer problem, what do the variables 'in', 'out' and 'count' represent?",
+          "scores": {
+            "Correctness": 0.9,
+            "Answer Relevancy": 1.0,
+            "Faithfulness": 1.0,
+            "Contextual Precision": 1.0,
+            "Contextual Recall": 1.0
+          }
+        },
+        {
+          "name": "v1_mmr_rerank-q5",
+          "input": "What is a critical section?",
+          "scores": {
+            "Correctness": 0.0,
+            "Answer Relevancy": 0.0,
+            "Faithfulness": 1.0,
+            "Contextual Precision": 1.0,
+            "Contextual Recall": 1.0
+          }
+        },
+        {
+          "name": "v1_mmr_rerank-q6",
+          "input": "What does the Principle of Mutual Exclusion (POME) state?",
+          "scores": {
+            "Correctness": 0.9,
+            "Answer Relevancy": 1.0,
+            "Faithfulness": 1.0,
+            "Contextual Precision": 1.0,
+            "Contextual Recall": 1.0
+          }
+        },
+        {
+          "name": "v1_mmr_rerank-q7",
+          "input": "What are the requirements of a synchronization mechanism for solving the critical section problem?",
+          "scores": {
+            "Correctness": 0.6,
+            "Answer Relevancy": 0.9,
+            "Faithfulness": 0.875,
+            "Contextual Precision": 1.0,
+            "Contextual Recall": 1.0
+          }
+        },
+        {
+          "name": "v1_mmr_rerank-q8",
+          "input": "What is meant by the progress requirement in the critical section problem?",
+          "scores": {
+            "Correctness": 0.4,
+            "Answer Relevancy": 0.5,
+            "Faithfulness": 0.0,
+            "Contextual Precision": 1.0,
+            "Contextual Recall": 1.0
+          }
+        },
+        {
+          "name": "v1_mmr_rerank-q9",
+          "input": "What is meant by bounded waiting?",
+          "scores": {
+            "Correctness": 0.8,
+            "Answer Relevancy": 1.0,
+            "Faithfulness": 1.0,
+            "Contextual Precision": 1.0,
+            "Contextual Recall": 1.0
+          }
+        },
+        {
+          "name": "v1_mmr_rerank-q10",
+          "input": "Which critical section requirements does the lock variable solution guarantee?",
+          "scores": {
+            "Correctness": 0.0,
+            "Answer Relevancy": 0.0,
+            "Faithfulness": 1.0,
+            "Contextual Precision": 1.0,
+            "Contextual Recall": 1.0
+          }
+        }
+      ]
+    },
+    "v2_sim_rerank": {
+      "summary": {
+        "Correctness": {
+          "mean": 0.6,
+          "pass_rate": 0.6666666666666666,
+          "n": 9,
+          "errors": 1
+        },
+        "Answer Relevancy": {
+          "mean": 0.8148148148148148,
+          "pass_rate": 0.8888888888888888,
+          "n": 9,
+          "errors": 1
+        },
+        "Faithfulness": {
+          "mean": 0.9,
+          "pass_rate": 0.9,
+          "n": 10,
+          "errors": 0
+        },
+        "Contextual Precision": {
+          "mean": 0.95,
+          "pass_rate": 1.0,
+          "n": 10,
+          "errors": 0
+        },
+        "Contextual Recall": {
+          "mean": 1.0,
+          "pass_rate": 1.0,
+          "n": 10,
+          "errors": 0
+        }
+      },
+      "per_case": [
+        {
+          "name": "v2_sim_rerank-q1",
+          "input": "What problems can arise due to lack of synchronization between processes?",
+          "scores": {
+            "Correctness": 0.9,
+            "Answer Relevancy": 1.0,
+            "Faithfulness": 1.0,
+            "Contextual Precision": 1.0,
+            "Contextual Recall": 1.0
+          }
+        },
+        {
+          "name": "v2_sim_rerank-q2",
+          "input": "What are the two types of synchronization and which problem is associated with each?",
+          "scores": {
+            "Correctness": 0.9,
+            "Answer Relevancy": 1.0,
+            "Faithfulness": 1.0,
+            "Contextual Precision": 1.0,
+            "Contextual Recall": 1.0
+          }
+        },
+        {
+          "name": "v2_sim_rerank-q3",
+          "input": "When are two or more processes said to be in competition?",
+          "scores": {
+            "Answer Relevancy": 1.0,
+            "Faithfulness": 1.0,
+            "Contextual Precision": 1.0,
+            "Contextual Recall": 1.0
+          }
+        },
+        {
+          "name": "v2_sim_rerank-q4",
+          "input": "In the producer-consumer problem, what do the variables 'in', 'out' and 'count' represent?",
+          "scores": {
+            "Correctness": 0.9,
+            "Answer Relevancy": 1.0,
+            "Faithfulness": 1.0,
+            "Contextual Precision": 1.0,
+            "Contextual Recall": 1.0
+          }
+        },
+        {
+          "name": "v2_sim_rerank-q5",
+          "input": "What is a critical section?",
+          "scores": {
+            "Correctness": 0.0,
+            "Faithfulness": 1.0,
+            "Contextual Precision": 0.5,
+            "Contextual Recall": 1.0
+          }
+        },
+        {
+          "name": "v2_sim_rerank-q6",
+          "input": "What does the Principle of Mutual Exclusion (POME) state?",
+          "scores": {
+            "Correctness": 1.0,
+            "Answer Relevancy": 1.0,
+            "Faithfulness": 1.0,
+            "Contextual Precision": 1.0,
+            "Contextual Recall": 1.0
+          }
+        },
+        {
+          "name": "v2_sim_rerank-q7",
+          "input": "What are the requirements of a synchronization mechanism for solving the critical section problem?",
+          "scores": {
+            "Correctness": 0.6,
+            "Answer Relevancy": 1.0,
+            "Faithfulness": 1.0,
+            "Contextual Precision": 1.0,
+            "Contextual Recall": 1.0
+          }
+        },
+        {
+          "name": "v2_sim_rerank-q8",
+          "input": "What is meant by the progress requirement in the critical section problem?",
+          "scores": {
+            "Correctness": 0.4,
+            "Answer Relevancy": 0.6666666666666666,
+            "Faithfulness": 0.0,
+            "Contextual Precision": 1.0,
+            "Contextual Recall": 1.0
+          }
+        },
+        {
+          "name": "v2_sim_rerank-q9",
+          "input": "What is meant by bounded waiting?",
+          "scores": {
+            "Correctness": 0.7,
+            "Answer Relevancy": 0.6666666666666666,
+            "Faithfulness": 1.0,
+            "Contextual Precision": 1.0,
+            "Contextual Recall": 1.0
+          }
+        },
+        {
+          "name": "v2_sim_rerank-q10",
+          "input": "Which critical section requirements does the lock variable solution guarantee?",
+          "scores": {
+            "Correctness": 0.0,
+            "Answer Relevancy": 0.0,
+            "Faithfulness": 1.0,
+            "Contextual Precision": 1.0,
+            "Contextual Recall": 1.0
+          }
+        }
+      ]
+    }
+  }
+}
